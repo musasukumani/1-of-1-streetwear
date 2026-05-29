@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PATRON — Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;700;800;900&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ============================================================
+       PATRON DESIGN SYSTEM — CSS TOKENS
+       Inspired by: Cozziano · Balatron Studio · Big Boss (SA)
+    ============================================================ */
+    :root {
+      /* ---- COLORS ---- */
+      --color-black:      #080808;
+      --color-void:       #111110;
+      --color-charcoal:   #1C1C1A;
+      --color-graphite:   #2C2C2A;
+      --color-stone:      #6B6560;
+      --color-ash:        #9A948E;
+      --color-sand:       #C4B49A;
+      --color-cream:      #F2EDE4;
+      --color-white:      #FAFAF8;
+      --color-fire:       #D4472A;
+      --color-fire-dim:   #9A3420;
+      --color-gold:       #C9A96E;
+      --color-gold-dim:   #8A7240;
+
+      /* ---- SEMANTIC ---- */
+      --bg-primary:    var(--color-void);
+      --bg-secondary:  var(--color-charcoal);
+      --bg-tertiary:   var(--color-graphite);
+      --text-primary:  var(--color-white);
+      --text-secondary:var(--color-cream);
+      --text-muted:    var(--color-ash);
+      --text-faint:    var(--color-stone);
+      --border:        rgba(255,255,255,0.08);
+      --border-strong: rgba(255,255,255,0.18);
+
+      /* ---- FONTS ---- */
+      --font-display: 'Big Shoulders Display', sans-serif;
+      --font-mono:    'DM Mono', monospace;
+      --font-body:    'Outfit', sans-serif;
+
+      /* ---- TYPE SCALE ---- */
+      --text-2xs: 0.625rem;
+      --text-xs:  0.75rem;
+      --text-sm:  0.875rem;
+      --text-base:1rem;
+      --text-lg:  1.125rem;
+      --text-xl:  1.25rem;
+      --text-2xl: 1.5rem;
+      --text-3xl: 1.875rem;
+      --text-4xl: 2.25rem;
+      --text-5xl: 3rem;
+      --text-6xl: 3.75rem;
+
+      /* ---- SPACING ---- */
+      --sp-1: 0.25rem; --sp-2: 0.5rem;  --sp-3: 0.75rem;
+      --sp-4: 1rem;    --sp-5: 1.25rem; --sp-6: 1.5rem;
+      --sp-8: 2rem;    --sp-10:2.5rem;  --sp-12:3rem;
+      --sp-16:4rem;    --sp-20:5rem;    --sp-24:6rem;
+      --sp-32:8rem;
+
+      /* ---- RADII ---- */
+      --r-sm:  2px;
+      --r-md:  4px;
+      --r-lg:  8px;
+      --r-xl:  16px;
+      --r-full:9999px;
+
+      /* ---- MOTION ---- */
+      --ease-fast:  120ms ease;
+      --ease-base:  220ms ease;
+      --ease-slow:  400ms ease;
+      --ease-spring:300ms cubic-bezier(0.34,1.56,0.64,1);
+    }
+
+    /* ---- RESET ---- */
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      background:var(--bg-primary);
+      color:var(--text-primary);
+      font-family:var(--font-body);
+      font-size:var(--text-base);
+      line-height:1.6;
+      -webkit-font-smoothing:antialiased;
+      overflow-x:hidden;
+    }
+    /* grain overlay */
+    body::after{
+      content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      opacity:0.022;
+    }
+    ::selection{background:rgba(212,71,42,0.3);color:var(--text-primary)}
+    ::-webkit-scrollbar{width:5px}
+    ::-webkit-scrollbar-track{background:var(--color-void)}
+    ::-webkit-scrollbar-thumb{background:var(--color-graphite);border-radius:3px}
+
+    /* ---- UTILITIES ---- */
+    .container{max-width:1160px;margin:0 auto;padding:0 var(--sp-6)}
+    .section{padding:var(--sp-24) 0;border-bottom:1px solid var(--border)}
+    .sec-label{
+      font-family:var(--font-mono);font-size:var(--text-xs);
+      letter-spacing:.2em;text-transform:uppercase;
+      color:var(--color-fire);margin-bottom:var(--sp-3);
+    }
+    .sec-title{
+      font-family:var(--font-display);font-size:clamp(3rem,6vw,4.5rem);
+      font-weight:900;line-height:.9;letter-spacing:-.02em;
+      text-transform:uppercase;margin-bottom:var(--sp-12);
+    }
+    .row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-4);padding:var(--sp-6) 0}
+    .col{display:flex;flex-direction:column;align-items:flex-start;gap:var(--sp-2)}
+    .chip-label{
+      font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;
+      text-transform:uppercase;color:var(--text-faint);
+    }
+    .sub-title{
+      font-family:var(--font-mono);font-size:var(--text-xs);
+      letter-spacing:.15em;text-transform:uppercase;
+      color:var(--text-faint);margin:var(--sp-10) 0 var(--sp-5);
+    }
+    hr.div{border:none;height:1px;background:var(--border);margin:var(--sp-8) 0}
+    .divider-label{
+      display:flex;align-items:center;gap:var(--sp-4);margin:var(--sp-8) 0
+    }
+    .divider-label::before,.divider-label::after{
+      content:'';flex:1;height:1px;background:var(--border)
+    }
+    .divider-label span{
+      font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;
+      text-transform:uppercase;color:var(--text-faint);flex-shrink:0
+    }
+
+    /* ============================================================
+       STICKY DESIGN SYSTEM NAV
+    ============================================================ */
+    .ds-nav{
+      position:sticky;top:0;z-index:200;
+      background:rgba(17,17,16,.92);backdrop-filter:blur(20px);
+      border-bottom:1px solid var(--border);
+    }
+    .ds-nav-inner{
+      display:flex;align-items:center;justify-content:space-between;
+      padding:var(--sp-4) 0;
+    }
+    .ds-nav-brand{
+      font-family:var(--font-display);font-size:var(--text-xl);
+      font-weight:900;letter-spacing:.06em;text-transform:uppercase;
+      color:var(--text-primary);text-decoration:none;
+    }
+    .ds-nav-brand em{color:var(--color-fire);font-style:normal}
+    .ds-nav-links{display:flex;gap:var(--sp-5);list-style:none}
+    .ds-nav-links a{
+      font-family:var(--font-mono);font-size:var(--text-xs);
+      letter-spacing:.12em;text-transform:uppercase;
+      color:var(--text-faint);text-decoration:none;
+      transition:color var(--ease-fast);
+    }
+    .ds-nav-links a:hover{color:var(--text-primary)}
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    .hero{
+      min-height:100vh;display:flex;flex-direction:column;
+      justify-content:flex-end;padding:var(--sp-24) 0 var(--sp-20);
+      position:relative;overflow:hidden;
+    }
+    .hero-bg{
+      position:absolute;inset:0;
+      background:
+        radial-gradient(ellipse 80% 60% at 65% 25%,rgba(212,71,42,.09) 0%,transparent 60%),
+        radial-gradient(ellipse 50% 70% at 15% 85%,rgba(201,169,110,.06) 0%,transparent 55%),
+        var(--color-void);
+    }
+    .hero-grid{
+      position:absolute;inset:0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);
+      background-size:72px 72px;
+    }
+    .hero-content{position:relative;z-index:1}
+    .hero-eyebrow{
+      font-family:var(--font-mono);font-size:var(--text-xs);
+      letter-spacing:.25em;text-transform:uppercase;color:var(--color-fire);
+      margin-bottom:var(--sp-6);display:flex;align-items:center;gap:var(--sp-3);
+      animation:slideL .7s ease .1s both;
+    }
+    .hero-eyebrow::before{content:'';width:28px;height:1px;background:var(--color-fire)}
+    .hero-hed{
+      font-family:var(--font-display);
+      font-size:clamp(5rem,13vw,13rem);
+      font-weight:900;line-height:.85;letter-spacing:-.02em;
+      text-transform:uppercase;margin-bottom:var(--sp-10);
+      animation:fadeUp .85s ease .2s both;
+    }
+    .hero-hed .ghost{
+      color:transparent;
+      -webkit-text-stroke:1px rgba(255,255,255,.2)
+    }
+    .hero-foot{
+      display:flex;align-items:flex-end;justify-content:space-between;
+      gap:var(--sp-8);animation:fadeUp .85s ease .38s both;
+    }
+    .hero-desc{
+      max-width:460px;font-size:var(--text-lg);
+      color:var(--text-muted);line-height:1.7
+    }
+    .hero-meta{
+      text-align:right;flex-shrink:0;
+      font-family:var(--font-mono);font-size:var(--text-xs);
+      color:var(--text-faint);letter-spacing:.08em;line-height:1.8
+    }
+
+    /* ============================================================
+       COLORS
+    ============================================================ */
+    .swatch-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
+      gap:var(--sp-3)
+    }
+    .swatch{border-radius:var(--r-lg);overflow:hidden}
+    .swatch-dot{
+      height:72px;border:1px solid var(--border);
+      border-radius:var(--r-lg) var(--r-lg) 0 0
+    }
+    .swatch-info{
+      background:var(--bg-secondary);border:1px solid var(--border);
+      border-top:none;border-radius:0 0 var(--r-lg) var(--r-lg);
+      padding:var(--sp-3)
+    }
+    .swatch-name{
+      font-family:var(--font-mono);font-size:var(--text-xs);
+      font-weight:500;text-transform:uppercase;letter-spacing:.05em;
+      color:var(--text-secondary)
+    }
+    .swatch-hex{
+      font-family:var(--font-mono);font-size:10px;
+      color:var(--text-faint);margin-top:2px
+    }
+    .swatch-token{
+      font-family:var(--font-mono);font-size:10px;
+      color:var(--color-fire);margin-top:2px
+    }
+
+    /* ============================================================
+       TYPOGRAPHY
+    ============================================================ */
+    .type-specimen{
+      padding:var(--sp-8) 0;
+      border-bottom:1px solid var(--border)
+    }
+    .type-specimen:last-child{border-bottom:none}
+    .type-meta{
+      display:flex;justify-content:space-between;align-items:baseline;
+      margin-bottom:var(--sp-4);padding-bottom:var(--sp-3);
+      border-bottom:1px solid var(--border)
+    }
+    .type-lbl{
+      font-family:var(--font-mono);font-size:var(--text-xs);
+      color:var(--color-fire);letter-spacing:.15em;text-transform:uppercase
+    }
+    .type-detail{
+      font-family:var(--font-mono);font-size:10px;color:var(--text-faint)
+    }
+    .t-d1{font-family:var(--font-display);font-size:clamp(4rem,9vw,8rem);font-weight:900;line-height:.88;letter-spacing:-.02em;text-transform:uppercase}
+    .t-d2{font-family:var(--font-display);font-size:clamp(3rem,6vw,5.5rem);font-weight:900;line-height:.9;text-transform:uppercase}
+    .t-d3{font-family:var(--font-display);font-size:clamp(2rem,4vw,3.25rem);font-weight:800;line-height:1;text-transform:uppercase}
+    .t-h1{font-family:var(--font-display);font-size:var(--text-4xl);font-weight:800;line-height:1.1;text-transform:uppercase}
+    .t-h2{font-family:var(--font-display);font-size:var(--text-3xl);font-weight:700;line-height:1.15;text-transform:uppercase}
+    .t-body-lg{font-family:var(--font-body);font-size:var(--text-lg);line-height:1.7;color:var(--text-secondary)}
+    .t-body{font-family:var(--font-body);font-size:var(--text-base);line-height:1.65;color:var(--text-secondary)}
+    .t-label{font-family:var(--font-mono);font-size:var(--text-xs);font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--text-muted)}
+    .t-price{font-family:var(--font-display);font-size:var(--text-2xl);font-weight:900;letter-spacing:-.02em}
+
+    /* ============================================================
+       SPACING
+    ============================================================ */
+    .spacing-col{display:flex;flex-direction:column;gap:var(--sp-3)}
+    .sp-row{display:flex;align-items:center;gap:var(--sp-6)}
+    .sp-token{font-family:var(--font-mono);font-size:var(--text-xs);color:var(--color-fire);width:96px;flex-shrink:0}
+    .sp-bar{height:22px;background:linear-gradient(90deg,var(--color-fire),var(--color-gold));border-radius:2px;opacity:.75}
+    .sp-val{font-family:var(--font-mono);font-size:10px;color:var(--text-faint);flex-shrink:0}
+
+    /* ============================================================
+       BUTTONS
+    ============================================================ */
+    .btn{
+      display:inline-flex;align-items:center;gap:var(--sp-2);
+      font-family:var(--font-display);font-weight:800;
+      letter-spacing:.08em;text-transform:uppercase;text-decoration:none;
+      cursor:pointer;border:none;transition:all var(--ease-base);
+      position:relative;overflow:hidden;white-space:nowrap;
+      border-radius:var(--r-sm);
+    }
+    .btn::after{
+      content:'';position:absolute;inset:0;
+      background:rgba(255,255,255,.1);opacity:0;
+      transition:opacity var(--ease-fast)
+    }
+    .btn:hover::after{opacity:1}
+    .btn:active{transform:scale(.98)}
+
+    .btn-primary{background:var(--color-fire);color:var(--color-white);padding:var(--sp-4) var(--sp-8);font-size:var(--text-sm)}
+    .btn-primary:hover{background:#e0553a;transform:translateY(-2px);box-shadow:0 8px 28px rgba(212,71,42,.35)}
+
+    .btn-secondary{background:var(--bg-secondary);color:var(--text-primary);padding:var(--sp-4) var(--sp-8);font-size:var(--text-sm);border:1px solid var(--border-strong)}
+    .btn-secondary:hover{border-color:rgba(255,255,255,.38);transform:translateY(-2px)}
+
+    .btn-ghost{background:transparent;color:var(--text-primary);padding:var(--sp-4) var(--sp-8);font-size:var(--text-sm);border:1px solid var(--border)}
+    .btn-ghost:hover{background:rgba(255,255,255,.04);border-color:var(--border-strong)}
+
+    .btn-premium{background:linear-gradient(135deg,var(--color-gold-dim),var(--color-gold));color:var(--color-black);padding:var(--sp-4) var(--sp-8);font-size:var(--text-sm)}
+    .btn-premium:hover{filter:brightness(1.08);transform:translateY(-2px);box-shadow:0 8px 28px rgba(201,169,110,.25)}
+
+    .btn-sm{padding:var(--sp-2) var(--sp-5);font-size:var(--text-xs)}
+    .btn-lg{padding:var(--sp-5) var(--sp-10);font-size:var(--text-base)}
+    .btn-xl{padding:var(--sp-6) var(--sp-12);font-size:var(--text-lg)}
+
+    .btn-icon{
+      width:44px;height:44px;padding:0;justify-content:center;
+      border-radius:var(--r-md);border:1px solid var(--border);
+      background:var(--bg-secondary);color:var(--text-muted);
+    }
+    .btn-icon:hover{color:var(--text-primary);border-color:var(--border-strong)}
+
+    /* ============================================================
+       BADGES & TAGS
+    ============================================================ */
+    .badge{
+      display:inline-flex;align-items:center;
+      font-family:var(--font-mono);font-size:10px;font-weight:500;
+      letter-spacing:.15em;text-transform:uppercase;
+      padding:3px var(--sp-3);border-radius:var(--r-full)
+    }
+    .badge-default{background:var(--bg-tertiary);color:var(--text-muted);border:1px solid var(--border)}
+    .badge-fire{background:rgba(212,71,42,.14);color:var(--color-fire);border:1px solid rgba(212,71,42,.3)}
+    .badge-gold{background:rgba(201,169,110,.14);color:var(--color-gold);border:1px solid rgba(201,169,110,.3)}
+    .badge-outline{background:transparent;color:var(--text-muted);border:1px solid var(--border-strong)}
+    .badge-sold{background:rgba(255,255,255,.04);color:var(--text-faint);border:1px solid var(--border);text-decoration:line-through}
+    .tag{
+      display:inline-block;font-family:var(--font-mono);font-size:10px;
+      letter-spacing:.12em;text-transform:uppercase;
+      padding:var(--sp-1) var(--sp-3);border-radius:var(--r-sm);
+      background:var(--bg-tertiary);color:var(--text-faint);
+      border:1px solid var(--border)
+    }
+
+    /* ============================================================
+       PRODUCT CARDS
+    ============================================================ */
+    .cards-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(256px,1fr));
+      gap:var(--sp-5)
+    }
+    .pcard{
+      background:var(--bg-secondary);border:1px solid var(--border);
+      border-radius:var(--r-xl);overflow:hidden;
+      transition:all var(--ease-base);cursor:pointer
+    }
+    .pcard:hover{border-color:var(--border-strong);transform:translateY(-5px);box-shadow:0 24px 64px rgba(0,0,0,.45)}
+    .pcard-img{
+      aspect-ratio:1;background:var(--bg-tertiary);
+      position:relative;overflow:hidden;
+      display:flex;align-items:center;justify-content:center
+    }
+    .pcard-img svg{opacity:.07}
+    .pcard-overlay{
+      position:absolute;inset:0;
+      background:linear-gradient(to top,rgba(0,0,0,.65) 0%,transparent 55%);
+      opacity:0;transition:opacity var(--ease-base);
+      display:flex;align-items:flex-end;padding:var(--sp-4)
+    }
+    .pcard:hover .pcard-overlay{opacity:1}
+    .pcard-badge{position:absolute;top:var(--sp-3);left:var(--sp-3)}
+    .pcard-body{padding:var(--sp-4) var(--sp-5) var(--sp-5)}
+    .pcard-cat{
+      font-family:var(--font-mono);font-size:10px;letter-spacing:.18em;
+      text-transform:uppercase;color:var(--text-faint);margin-bottom:var(--sp-2)
+    }
+    .pcard-name{
+      font-family:var(--font-display);font-size:var(--text-xl);
+      font-weight:800;text-transform:uppercase;color:var(--text-primary);
+      line-height:1.05;margin-bottom:var(--sp-3)
+    }
+    .pcard-foot{
+      display:flex;align-items:center;justify-content:space-between;
+      margin-top:var(--sp-4);padding-top:var(--sp-4);border-top:1px solid var(--border)
+    }
+    .pcard-price{font-family:var(--font-display);font-size:var(--text-2xl);font-weight:900;letter-spacing:-.02em}
+    .pcard-price-old{font-family:var(--font-mono);font-size:10px;color:var(--text-faint);text-decoration:line-through;margin-left:var(--sp-2)}
+
+    /* Feature cards */
+    .feat-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+      gap:var(--sp-5);margin-top:var(--sp-10)
+    }
+    .feat-card{
+      padding:var(--sp-8);background:var(--bg-secondary);
+      border:1px solid var(--border);border-radius:var(--r-xl);
+      transition:border-color var(--ease-base)
+    }
+    .feat-card:hover{border-color:var(--border-strong)}
+    .feat-icon{
+      width:44px;height:44px;display:flex;align-items:center;justify-content:center;
+      background:rgba(212,71,42,.1);border-radius:var(--r-md);
+      margin-bottom:var(--sp-5);color:var(--color-fire)
+    }
+    .feat-title{
+      font-family:var(--font-display);font-size:var(--text-xl);
+      font-weight:800;text-transform:uppercase;color:var(--text-primary);
+      margin-bottom:var(--sp-3)
+    }
+    .feat-text{font-size:var(--text-sm);color:var(--text-muted);line-height:1.65}
+
+    /* ============================================================
+       FORM INPUTS
+    ============================================================ */
+    .forms-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(276px,1fr));
+      gap:var(--sp-6)
+    }
+    .field{display:flex;flex-direction:column;gap:var(--sp-2)}
+    .field-label{
+      font-family:var(--font-mono);font-size:var(--text-xs);
+      letter-spacing:.15em;text-transform:uppercase;color:var(--text-muted)
+    }
+    .input{
+      font-family:var(--font-body);font-size:var(--text-sm);
+      color:var(--text-primary);background:var(--bg-secondary);
+      border:1px solid var(--border-strong);border-radius:var(--r-md);
+      padding:var(--sp-3) var(--sp-4);width:100%;outline:none;
+      transition:border-color var(--ease-fast),box-shadow var(--ease-fast);
+    }
+    .input::placeholder{color:var(--text-faint)}
+    .input:focus{border-color:var(--color-fire);box-shadow:0 0 0 3px rgba(212,71,42,.12)}
+    .input.err{border-color:var(--color-fire)}
+    .input.ok{border-color:#4caf50}
+    .field-hint{font-family:var(--font-mono);font-size:10px;color:var(--text-faint)}
+    .field-hint.err{color:var(--color-fire)}
+    .field-hint.ok{color:#4caf50}
+    select.input{cursor:pointer;font-family:var(--font-mono);font-size:var(--text-xs);letter-spacing:.05em;text-transform:uppercase;color:var(--text-secondary)}
+
+    /* ============================================================
+       NAVIGATION PATTERNS
+    ============================================================ */
+    .nav-demo{border:1px solid var(--border);border-radius:var(--r-xl);overflow:hidden;margin-bottom:var(--sp-8)}
+    .nav-demo-lbl{
+      font-family:var(--font-mono);font-size:10px;letter-spacing:.15em;
+      text-transform:uppercase;color:var(--text-faint);
+      padding:var(--sp-2) var(--sp-5);background:var(--bg-tertiary);
+      border-bottom:1px solid var(--border)
+    }
+    .announce{
+      background:var(--color-fire);padding:var(--sp-2) var(--sp-6);text-align:center
+    }
+    .announce p{
+      font-family:var(--font-mono);font-size:11px;letter-spacing:.18em;
+      text-transform:uppercase;color:var(--color-white)
+    }
+    .store-nav{
+      background:var(--color-black);padding:var(--sp-4) var(--sp-6);
+      display:flex;align-items:center;justify-content:space-between;gap:var(--sp-6)
+    }
+    .store-brand{
+      font-family:var(--font-display);font-size:var(--text-2xl);
+      font-weight:900;letter-spacing:.08em;text-transform:uppercase
+    }
+    .store-links{display:flex;gap:var(--sp-6);list-style:none}
+    .store-links a{
+      font-family:var(--font-mono);font-size:var(--text-xs);letter-spacing:.15em;
+      text-transform:uppercase;color:var(--text-faint);text-decoration:none;
+      transition:color var(--ease-fast)
+    }
+    .store-links a:hover,.store-links a.active{color:var(--text-primary)}
+    .store-links a.active{color:var(--color-fire)}
+    .nav-actions{display:flex;align-items:center;gap:var(--sp-4)}
+    .cart-pill{
+      display:flex;align-items:center;gap:var(--sp-2);
+      font-family:var(--font-mono);font-size:var(--text-xs);color:var(--text-muted)
+    }
+    .cart-count{
+      width:18px;height:18px;background:var(--color-fire);border-radius:50%;
+      display:flex;align-items:center;justify-content:center;
+      font-size:10px;font-weight:700;color:white
+    }
+
+    /* ============================================================
+       HERO DEMO BLOCK
+    ============================================================ */
+    .hero-demo{border:1px solid var(--border);border-radius:var(--r-xl);overflow:hidden}
+    .hero-mini{
+      min-height:300px;
+      background:
+        radial-gradient(ellipse 70% 70% at 65% 40%,rgba(212,71,42,.11) 0%,transparent 60%),
+        var(--bg-secondary);
+      display:flex;align-items:flex-end;padding:var(--sp-10);
+      position:relative;overflow:hidden
+    }
+    .hero-mini-bg{
+      position:absolute;top:-10px;right:-20px;
+      font-family:var(--font-display);font-size:200px;font-weight:900;
+      text-transform:uppercase;color:rgba(255,255,255,.025);
+      line-height:1;pointer-events:none;letter-spacing:-.05em
+    }
+    .hero-mini-content{position:relative;z-index:1}
+    .hero-mini-eye{
+      font-family:var(--font-mono);font-size:var(--text-xs);
+      letter-spacing:.2em;text-transform:uppercase;color:var(--color-fire);
+      margin-bottom:var(--sp-3);display:flex;align-items:center;gap:var(--sp-3)
+    }
+    .hero-mini-eye::before{content:'';width:16px;height:1px;background:var(--color-fire)}
+    .hero-mini-hed{
+      font-family:var(--font-display);font-size:clamp(2.5rem,5vw,4.5rem);
+      font-weight:900;line-height:.88;text-transform:uppercase;
+      color:var(--text-primary);margin-bottom:var(--sp-6)
+    }
+    .hero-mini-hed em{color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.3);font-style:normal}
+    .hero-mini-actions{display:flex;gap:var(--sp-4);flex-wrap:wrap}
+
+    /* ============================================================
+       LAYOUT DEMOS
+    ============================================================ */
+    .layout-demo{
+      background:var(--bg-secondary);border:1px solid var(--border);
+      border-radius:var(--r-xl);padding:var(--sp-6);margin-bottom:var(--sp-5)
+    }
+    .layout-demo-lbl{
+      font-family:var(--font-mono);font-size:10px;letter-spacing:.15em;
+      text-transform:uppercase;color:var(--text-faint);margin-bottom:var(--sp-4)
+    }
+    .g-split{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-4)}
+    .g-thirds{display:grid;grid-template-columns:1fr 1fr 1fr;gap:var(--sp-4)}
+    .g-feature{display:grid;grid-template-columns:1.55fr 1fr;gap:var(--sp-4)}
+    .g-4{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--sp-4)}
+    .ghost-block{
+      background:var(--bg-tertiary);border:1px solid var(--border);
+      border-radius:var(--r-md);padding:var(--sp-5);
+      font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;
+      color:var(--text-faint);text-align:center;text-transform:uppercase
+    }
+    .ghost-block.tall{padding:var(--sp-12) var(--sp-5)}
+
+    /* ============================================================
+       BRAND VOICE
+    ============================================================ */
+    .voice-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-5)}
+    .voice-card{padding:var(--sp-8);border-radius:var(--r-xl);border:1px solid var(--border)}
+    .voice-card.do{background:rgba(212,71,42,.05);border-color:rgba(212,71,42,.2)}
+    .voice-card.dont{background:rgba(255,255,255,.02)}
+    .voice-header{display:flex;align-items:center;gap:var(--sp-3);margin-bottom:var(--sp-5)}
+    .voice-dot{width:8px;height:8px;border-radius:50%}
+    .voice-dot.do{background:var(--color-fire)}
+    .voice-dot.dont{background:var(--text-faint)}
+    .voice-head-txt{font-family:var(--font-mono);font-size:var(--text-xs);letter-spacing:.2em;text-transform:uppercase;color:var(--text-muted)}
+    .voice-list{list-style:none;display:flex;flex-direction:column;gap:var(--sp-3)}
+    .voice-list li{
+      font-family:var(--font-body);font-size:var(--text-sm);
+      color:var(--text-secondary);padding-left:var(--sp-4);
+      position:relative;line-height:1.5
+    }
+    .voice-list li::before{content:'"';position:absolute;left:0;color:var(--text-faint)}
+
+    /* ============================================================
+       MOTION TOKENS
+    ============================================================ */
+    .motion-grid{display:flex;flex-direction:column;gap:var(--sp-4)}
+    .motion-row{
+      display:flex;align-items:center;gap:var(--sp-6);
+      padding:var(--sp-4);background:var(--bg-secondary);
+      border:1px solid var(--border);border-radius:var(--r-md)
+    }
+    .motion-token{font-family:var(--font-mono);font-size:var(--text-xs);color:var(--color-fire);width:140px;flex-shrink:0}
+    .motion-val{font-family:var(--font-mono);font-size:10px;color:var(--text-faint)}
+    .motion-demo{
+      width:32px;height:32px;background:var(--color-fire);
+      border-radius:var(--r-md);cursor:pointer;margin-left:auto;
+      flex-shrink:0
+    }
+    .motion-row:hover .motion-demo{transform:scale(1.25)}
+    .motion-row:nth-child(1):hover .motion-demo{transition:transform 120ms ease}
+    .motion-row:nth-child(2):hover .motion-demo{transition:transform 220ms ease}
+    .motion-row:nth-child(3):hover .motion-demo{transition:transform 400ms ease}
+    .motion-row:nth-child(4):hover .motion-demo{transition:transform 300ms cubic-bezier(0.34,1.56,0.64,1)}
+
+    /* ============================================================
+       ANIMATIONS
+    ============================================================ */
+    @keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes slideL{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:translateX(0)}}
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media(max-width:768px){
+      .ds-nav-links{display:none}
+      .voice-grid{grid-template-columns:1fr}
+      .g-split,.g-thirds,.g-feature,.g-4{grid-template-columns:1fr}
+      .hero-foot{flex-direction:column}
+      .hero-meta{text-align:left}
+      .store-links{display:none}
+    }
+  </style>
+</head>
+<body>
+
+<!-- ======================================================
+     STICKY NAV
+====================================================== -->
+<nav class="ds-nav">
+  <div class="container">
+    <div class="ds-nav-inner">
+      <a href="#top" class="ds-nav-brand">PATRON<em>.</em>DS</a>
+      <ul class="ds-nav-links">
+        <li><a href="#colors">Colors</a></li>
+        <li><a href="#type">Type</a></li>
+        <li><a href="#spacing">Spacing</a></li>
+        <li><a href="#buttons">Buttons</a></li>
+        <li><a href="#cards">Cards</a></li>
+        <li><a href="#forms">Forms</a></li>
+        <li><a href="#nav-pat">Nav</a></li>
+        <li><a href="#layouts">Layouts</a></li>
+        <li><a href="#motion">Motion</a></li>
+        <li><a href="#voice">Voice</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ======================================================
+     HERO
+====================================================== -->
+<section class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-eyebrow">South African Streetwear — Design System v1.0</div>
+      <h1 class="hero-hed">
+        PATRON<br>
+        <span class="ghost">DESIGN</span><br>
+        SYSTEM
+      </h1>
+      <div class="hero-foot">
+        <p class="hero-desc">
+          A unified design language forged from the energy of South Africa's most distinct premium streetwear brands. Bold. Unapologetic. Built for the urban.
+        </p>
+        <div class="hero-meta">
+          Version 1.0.0 — 2026<br>
+          Inspired by<br>
+          Cozziano · Balatron Studio · Big Boss
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================
+     01 COLORS
+====================================================== -->
+<section class="section" id="colors">
+  <div class="container">
+    <div class="sec-label">01 — Color Tokens</div>
+    <h2 class="sec-title">Palette</h2>
+
+    <p class="sub-title">Core Neutrals</p>
+    <div class="swatch-grid">
+      <div class="swatch"><div class="swatch-dot" style="background:#080808;border-color:rgba(255,255,255,.15)"></div><div class="swatch-info"><div class="swatch-name">Black</div><div class="swatch-hex">#080808</div><div class="swatch-token">--color-black</div></div></div>
+      <div class="swatch"><div class="swatch-dot" style="background:#111110;border-color:rgba(255,255,255,.12)"></div><div class="swatch-info"><div class="swatch-name">Void</div><div class="swatch-hex">#111110</div><div class="swatch-token">--color-void</div></div></div>
+      <div class="swatch"><div class="swatch-dot" style="background:#1C1C1A"></div><div class="swatch-info"><div class="swatch-name">Charcoal</div><div class="swatch-hex">#1C1C1A</div><div class="swatch-token">--color-charcoal</div></div></div>
+      <div class="swatch"><div class="swatch-dot" style="background:#2C2C2A"></div><div class="swatch-info"><div class="swatch-name">Graphite</div><div class="swatch-hex">#2C2C2A</div><div class="swatch-token">--color-graphite</div></div></div>
+      <div class="swatch"><div class="swatch-dot" style="background:#6B6560"></div><div class="swatch-info"><div class="swatch-name">Stone</div><div class="swatch-hex">#6B6560</div><div class="swatch-token">--color-stone</div></div></div>
+      <div class="swatch"><div class="swatch-dot" style="background:#9A948E"></div><div class="swatch-info"><div class="swatch-name">Ash</div><div class="swatch-hex">#9A948E</div><div class="swatch-token">--color-ash</div></div></div>
+      <div class="swatch"><div class="swatch-dot" style="background:#C4B49A"></div><div class="swatch-info"><div class="swatch-name">Sand</div><div class="swatch-hex">#C4B49A</div><div class="swatch-token">--color-sand</div></div></div>
+      <div class="swatch"><div class="swatch-dot" style="background:#F2EDE4"></div><div class="swatch-info"><div class="swatch-name">Cream</div><div class="swatch-hex">#F2EDE4</div><div class="swatch-token">--color-cream</div></div></div>
+      <div class="swatch"><div class="swatch-dot" style="background:#FAFAF8;border-color:rgba(255,255,255,.08)"></div><div class="swatch-info"><div class="swatch-name">White</div><div class="swatch-hex">#FAFAF8</div><div class="swatch-token">--color-white</div></div></div>
+    </div>
+
+    <p class="sub-title">Accent Colors</p>
+    <div class="swatch-grid">
+      <div class="swatch"><div class="swatch-dot" style="background:#D4472A"></div><div class="swatch-info"><div class="swatch-name">Fire</div><div class="swatch-hex">#D4472A</div><div class="swatch-token">--color-fire</div></div></div>
+      <div class="swatch"><div class="swatch-dot" style="background:#9A3420"></div><div class="swatch-info"><div class="swatch-name">Fire Dim</div><div class="swatch-hex">#9A3420</div><div class="swatch-token">--color-fire-dim</div></div></div>
+      <div class="swatch"><div class="swatch-dot" style="background:#C9A96E"></div><div class="swatch-info"><div class="swatch-name">Gold</div><div class="swatch-hex">#C9A96E</div><div class="swatch-token">--color-gold</div></div></div>
+      <div class="swatch"><div class="swatch-dot" style="background:#8A7240"></div><div class="swatch-info"><div class="swatch-name">Gold Dim</div><div class="swatch-hex">#8A7240</div><div class="swatch-token">--color-gold-dim</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================
+     02 TYPOGRAPHY
+====================================================== -->
+<section class="section" id="type">
+  <div class="container">
+    <div class="sec-label">02 — Typography</div>
+    <h2 class="sec-title">Type Scale</h2>
+
+    <div class="type-specimen">
+      <div class="type-meta"><span class="type-lbl">Display 1 — Hero</span><span class="type-detail">Big Shoulders Display · 900wt · -0.02em · 0.88lh</span></div>
+      <div class="t-d1">New Collection<br>Drop Now</div>
+    </div>
+    <div class="type-specimen">
+      <div class="type-meta"><span class="type-lbl">Display 2 — Section</span><span class="type-detail">Big Shoulders Display · 900wt · 0.9lh</span></div>
+      <div class="t-d2">El Patron<br>Streetwear</div>
+    </div>
+    <div class="type-specimen">
+      <div class="type-meta"><span class="type-lbl">Display 3 — Feature</span><span class="type-detail">Big Shoulders Display · 800wt · 1lh</span></div>
+      <div class="t-d3">Redefine The Future</div>
+    </div>
+    <div class="type-specimen">
+      <div class="type-meta"><span class="type-lbl">Heading 1</span><span class="type-detail">Big Shoulders Display · 800wt · 36px · 1.1lh</span></div>
+      <div class="t-h1">Art Of War Collection</div>
+    </div>
+    <div class="type-specimen">
+      <div class="type-meta"><span class="type-lbl">Heading 2</span><span class="type-detail">Big Shoulders Display · 700wt · 30px · 1.15lh</span></div>
+      <div class="t-h2">Premium Urban Fashion</div>
+    </div>
+    <div class="type-specimen">
+      <div class="type-meta"><span class="type-lbl">Body Large</span><span class="type-detail">Outfit · 400wt · 18px · 1.7lh</span></div>
+      <div class="t-body-lg">What we design is more than clothing. It is a reflection of who we are and what we believe. Self-expression is a kind of art.</div>
+    </div>
+    <div class="type-specimen">
+      <div class="type-meta"><span class="type-lbl">Body</span><span class="type-detail">Outfit · 400wt · 16px · 1.65lh</span></div>
+      <div class="t-body">Proudly designed and produced in South Africa. High-quality fabrics built for comfort, durability, and everyday expression. Each piece carries its own identity.</div>
+    </div>
+    <div class="type-specimen">
+      <div class="type-meta"><span class="type-lbl">Label / Overline</span><span class="type-detail">DM Mono · 500wt · 12px · 0.2em · uppercase</span></div>
+      <div class="t-label">New Collection — Winter 2026</div>
+    </div>
+    <div class="type-specimen">
+      <div class="type-meta"><span class="type-lbl">Price</span><span class="type-detail">Big Shoulders Display · 900wt · 24px · -0.02em</span></div>
+      <div class="t-price">R 1,499.00</div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================
+     03 SPACING
+====================================================== -->
+<section class="section" id="spacing">
+  <div class="container">
+    <div class="sec-label">03 — Spacing</div>
+    <h2 class="sec-title">Space Scale</h2>
+    <div class="spacing-col">
+      <div class="sp-row"><span class="sp-token">--sp-1</span><div class="sp-bar" style="width:4px"></div><span class="sp-val">4px / 0.25rem</span></div>
+      <div class="sp-row"><span class="sp-token">--sp-2</span><div class="sp-bar" style="width:8px"></div><span class="sp-val">8px / 0.5rem</span></div>
+      <div class="sp-row"><span class="sp-token">--sp-3</span><div class="sp-bar" style="width:12px"></div><span class="sp-val">12px / 0.75rem</span></div>
+      <div class="sp-row"><span class="sp-token">--sp-4</span><div class="sp-bar" style="width:16px"></div><span class="sp-val">16px / 1rem</span></div>
+      <div class="sp-row"><span class="sp-token">--sp-5</span><div class="sp-bar" style="width:20px"></div><span class="sp-val">20px / 1.25rem</span></div>
+      <div class="sp-row"><span class="sp-token">--sp-6</span><div class="sp-bar" style="width:24px"></div><span class="sp-val">24px / 1.5rem</span></div>
+      <div class="sp-row"><span class="sp-token">--sp-8</span><div class="sp-bar" style="width:32px"></div><span class="sp-val">32px / 2rem</span></div>
+      <div class="sp-row"><span class="sp-token">--sp-10</span><div class="sp-bar" style="width:40px"></div><span class="sp-val">40px / 2.5rem</span></div>
+      <div class="sp-row"><span class="sp-token">--sp-12</span><div class="sp-bar" style="width:48px"></div><span class="sp-val">48px / 3rem</span></div>
+      <div class="sp-row"><span class="sp-token">--sp-16</span><div class="sp-bar" style="width:64px"></div><span class="sp-val">64px / 4rem</span></div>
+      <div class="sp-row"><span class="sp-token">--sp-20</span><div class="sp-bar" style="width:80px"></div><span class="sp-val">80px / 5rem</span></div>
+      <div class="sp-row"><span class="sp-token">--sp-24</span><div class="sp-bar" style="width:96px"></div><span class="sp-val">96px / 6rem</span></div>
+      <div class="sp-row"><span class="sp-token">--sp-32</span><div class="sp-bar" style="width:128px"></div><span class="sp-val">128px / 8rem</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================
+     04 BUTTONS
+====================================================== -->
+<section class="section" id="buttons">
+  <div class="container">
+    <div class="sec-label">04 — Buttons</div>
+    <h2 class="sec-title">Actions</h2>
+
+    <div class="row">
+      <div class="col"><button class="btn btn-primary">Shop Collection</button><span class="chip-label">Primary</span></div>
+      <div class="col"><button class="btn btn-secondary">Add to Cart</button><span class="chip-label">Secondary</span></div>
+      <div class="col"><button class="btn btn-ghost">View Details</button><span class="chip-label">Ghost</span></div>
+      <div class="col"><button class="btn btn-premium">Limited Drop</button><span class="chip-label">Gold / Premium</span></div>
+    </div>
+
+    <div class="divider-label"><span>Sizes</span></div>
+    <div class="row">
+      <div class="col"><button class="btn btn-primary btn-sm">Shop Now</button><span class="chip-label">SM</span></div>
+      <div class="col"><button class="btn btn-primary">Shop Now</button><span class="chip-label">MD</span></div>
+      <div class="col"><button class="btn btn-primary btn-lg">Shop Now</button><span class="chip-label">LG</span></div>
+      <div class="col"><button class="btn btn-primary btn-xl">Shop Now</button><span class="chip-label">XL</span></div>
+    </div>
+
+    <div class="divider-label"><span>Icon Buttons</span></div>
+    <div class="row">
+      <div class="col">
+        <button class="btn btn-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></button>
+        <span class="chip-label">Cart</span>
+      </div>
+      <div class="col">
+        <button class="btn btn-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        <span class="chip-label">Wishlist</span>
+      </div>
+      <div class="col">
+        <button class="btn btn-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></button>
+        <span class="chip-label">Search</span>
+      </div>
+      <div class="col">
+        <button class="btn btn-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+        <span class="chip-label">Menu</span>
+      </div>
+    </div>
+
+    <div class="divider-label"><span>Badges &amp; Tags</span></div>
+    <div class="row">
+      <div class="col"><span class="badge badge-default">T-Shirts</span><span class="chip-label">Default</span></div>
+      <div class="col"><span class="badge badge-fire">New Drop</span><span class="chip-label">Fire</span></div>
+      <div class="col"><span class="badge badge-gold">Premium</span><span class="chip-label">Gold</span></div>
+      <div class="col"><span class="badge badge-outline">Matching Set</span><span class="chip-label">Outline</span></div>
+      <div class="col"><span class="badge badge-sold">Out of Stock</span><span class="chip-label">Sold Out</span></div>
+    </div>
+    <div class="row" style="padding-top:0">
+      <span class="tag">T-Shirts</span>
+      <span class="tag">Hoodies</span>
+      <span class="tag">Matching Sets</span>
+      <span class="tag">Jackets</span>
+      <span class="tag">Accessories</span>
+      <span class="tag">Winter Warmers</span>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================
+     05 CARDS
+====================================================== -->
+<section class="section" id="cards">
+  <div class="container">
+    <div class="sec-label">05 — Cards</div>
+    <h2 class="sec-title">Product Cards</h2>
+
+    <div class="cards-grid">
+      <!-- New -->
+      <div class="pcard">
+        <div class="pcard-img">
+          <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
+          <span class="pcard-badge"><span class="badge badge-fire">New Drop</span></span>
+          <div class="pcard-overlay">
+            <button class="btn btn-primary btn-sm" style="width:100%;justify-content:center">Quick Add</button>
+          </div>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-cat">T-Shirts</div>
+          <div class="pcard-name">Art of War<br>Graphic Tee</div>
+          <div class="pcard-foot">
+            <span class="pcard-price">R 1,499</span>
+            <button class="btn btn-icon" style="width:36px;height:36px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Premium -->
+      <div class="pcard">
+        <div class="pcard-img">
+          <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
+          <span class="pcard-badge"><span class="badge badge-gold">Premium</span></span>
+          <div class="pcard-overlay">
+            <button class="btn btn-primary btn-sm" style="width:100%;justify-content:center">Quick Add</button>
+          </div>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-cat">Matching Set</div>
+          <div class="pcard-name">Big Boss<br>Tracksuit</div>
+          <div class="pcard-foot">
+            <span class="pcard-price">R 2,499</span>
+            <button class="btn btn-icon" style="width:36px;height:36px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sold out -->
+      <div class="pcard">
+        <div class="pcard-img" style="opacity:.5">
+          <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
+          <span class="pcard-badge"><span class="badge badge-sold">Sold Out</span></span>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-cat">Jackets</div>
+          <div class="pcard-name">Stone Wash<br>Denim Set</div>
+          <div class="pcard-foot">
+            <span class="pcard-price" style="color:var(--text-faint)">R 1,099</span>
+            <button class="btn btn-ghost btn-sm">Notify Me</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sale -->
+      <div class="pcard">
+        <div class="pcard-img">
+          <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
+          <div class="pcard-overlay">
+            <button class="btn btn-primary btn-sm" style="width:100%;justify-content:center">Quick Add</button>
+          </div>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-cat">T-Shirts</div>
+          <div class="pcard-name">Barcode<br>Essential Tee</div>
+          <div class="pcard-foot">
+            <div style="display:flex;align-items:baseline;gap:8px">
+              <span class="pcard-price" style="color:var(--color-fire)">R 440</span>
+              <span class="pcard-price-old">R 550</span>
+            </div>
+            <button class="btn btn-icon" style="width:36px;height:36px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feature cards -->
+    <p class="sub-title" style="margin-top:var(--sp-12)">Feature Cards</p>
+    <div class="feat-grid">
+      <div class="feat-card">
+        <div class="feat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+        <div class="feat-title">Nationwide Delivery</div>
+        <div class="feat-text">We deliver to your doorstep across South Africa. Free shipping on all orders over R4,500.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
+        <div class="feat-title">Secured Payments</div>
+        <div class="feat-text">Pay securely online. Multiple payment methods accepted with full encryption.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div class="feat-title">Premium Quality</div>
+        <div class="feat-text">Locally designed and produced in South Africa. High-quality fabrics for lasting comfort.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================
+     06 FORMS
+====================================================== -->
+<section class="section" id="forms">
+  <div class="container">
+    <div class="sec-label">06 — Form Inputs</div>
+    <h2 class="sec-title">Fields</h2>
+    <div class="forms-grid">
+      <div class="field">
+        <label class="field-label">Full Name</label>
+        <input class="input" type="text" placeholder="Your name">
+      </div>
+      <div class="field">
+        <label class="field-label">Email Address</label>
+        <input class="input" type="email" placeholder="you@example.com">
+      </div>
+      <div class="field">
+        <label class="field-label">Size</label>
+        <select class="input">
+          <option value="">Select size</option>
+          <option>XS</option><option>S</option><option>M</option>
+          <option>L</option><option>XL</option><option>2XL</option><option>3XL</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="field-label">Promo Code</label>
+        <input class="input" type="text" placeholder="Enter code">
+        <span class="field-hint">Apply a discount code at checkout.</span>
+      </div>
+      <div class="field">
+        <label class="field-label">Email (Error)</label>
+        <input class="input err" type="email" value="invalid@">
+        <span class="field-hint err">Please enter a valid email address.</span>
+      </div>
+      <div class="field">
+        <label class="field-label">Promo Code (Valid)</label>
+        <input class="input ok" type="text" value="PATRON20">
+        <span class="field-hint ok">Code applied — 20% off your order.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================
+     07 NAVIGATION
+====================================================== -->
+<section class="section" id="nav-pat">
+  <div class="container">
+    <div class="sec-label">07 — Navigation</div>
+    <h2 class="sec-title">Nav Patterns</h2>
+
+    <div class="nav-demo">
+      <div class="nav-demo-lbl">Store Nav + Announcement Bar</div>
+      <div class="announce">
+        <p>Free delivery on all orders over R4,500 &nbsp;·&nbsp; Shop the new W'26 Collection</p>
+      </div>
+      <div class="store-nav">
+        <div class="store-brand">Big Boss</div>
+        <ul class="store-links">
+          <li><a href="#" class="active">Home</a></li>
+          <li><a href="#">Shop</a></li>
+          <li><a href="#">Collections</a></li>
+          <li><a href="#">My Account</a></li>
+          <li><a href="#">Track Order</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button class="btn btn-icon" style="background:transparent;border:none;color:var(--text-muted)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></button>
+          <div class="cart-pill">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            <span class="cart-count">2</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="sub-title">Hero Pattern</p>
+    <div class="hero-demo">
+      <div class="nav-demo-lbl">Mini Hero Block</div>
+      <div class="hero-mini">
+        <div class="hero-mini-bg">PATRON</div>
+        <div class="hero-mini-content">
+          <div class="hero-mini-eye">2026 FW Collection</div>
+          <h2 class="hero-mini-hed">Pieces Designed<br>For The <em>Urban</em></h2>
+          <div class="hero-mini-actions">
+            <button class="btn btn-primary btn-lg">Shop Collection</button>
+            <button class="btn btn-ghost btn-lg">View Lookbook</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================
+     08 LAYOUTS
+====================================================== -->
+<section class="section" id="layouts">
+  <div class="container">
+    <div class="sec-label">08 — Layout Patterns</div>
+    <h2 class="sec-title">Grid Patterns</h2>
+
+    <div class="layout-demo">
+      <div class="layout-demo-lbl">Split — 50 / 50</div>
+      <div class="g-split">
+        <div class="ghost-block tall">Image / Campaign</div>
+        <div class="ghost-block tall">Content Block</div>
+      </div>
+    </div>
+    <div class="layout-demo">
+      <div class="layout-demo-lbl">Thirds — Product Grid</div>
+      <div class="g-thirds">
+        <div class="ghost-block">Product Card</div>
+        <div class="ghost-block">Product Card</div>
+        <div class="ghost-block">Product Card</div>
+      </div>
+    </div>
+    <div class="layout-demo">
+      <div class="layout-demo-lbl">Quarters — Collection Grid</div>
+      <div class="g-4">
+        <div class="ghost-block">Card</div>
+        <div class="ghost-block">Card</div>
+        <div class="ghost-block">Card</div>
+        <div class="ghost-block">Card</div>
+      </div>
+    </div>
+    <div class="layout-demo">
+      <div class="layout-demo-lbl">Feature — 3 : 2 (Hero + Stack)</div>
+      <div class="g-feature">
+        <div class="ghost-block tall">Hero / Editorial Image</div>
+        <div style="display:flex;flex-direction:column;gap:var(--sp-4)">
+          <div class="ghost-block" style="flex:1">Product A</div>
+          <div class="ghost-block" style="flex:1">Product B</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================
+     09 MOTION
+====================================================== -->
+<section class="section" id="motion">
+  <div class="container">
+    <div class="sec-label">09 — Motion</div>
+    <h2 class="sec-title">Timing Tokens</h2>
+    <p style="font-size:var(--text-sm);color:var(--text-muted);margin-bottom:var(--sp-8)">Hover each row to preview the easing.</p>
+    <div class="motion-grid">
+      <div class="motion-row">
+        <span class="motion-token">--ease-fast</span>
+        <span class="motion-val">120ms ease — micro-interactions, hover states</span>
+        <div class="motion-demo"></div>
+      </div>
+      <div class="motion-row">
+        <span class="motion-token">--ease-base</span>
+        <span class="motion-val">220ms ease — general transitions, card hovers</span>
+        <div class="motion-demo"></div>
+      </div>
+      <div class="motion-row">
+        <span class="motion-token">--ease-slow</span>
+        <span class="motion-val">400ms ease — overlays, drawers, page reveals</span>
+        <div class="motion-demo"></div>
+      </div>
+      <div class="motion-row">
+        <span class="motion-token">--ease-spring</span>
+        <span class="motion-val">300ms cubic-bezier(0.34,1.56,0.64,1) — playful bounce</span>
+        <div class="motion-demo"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================
+     10 BRAND VOICE
+====================================================== -->
+<section class="section" id="voice">
+  <div class="container">
+    <div class="sec-label">10 — Brand Voice</div>
+    <h2 class="sec-title">Tone</h2>
+    <div class="voice-grid">
+      <div class="voice-card do">
+        <div class="voice-header">
+          <div class="voice-dot do"></div>
+          <span class="voice-head-txt">Write Like This</span>
+        </div>
+        <ul class="voice-list">
+          <li>Redefine The Future, TODAY.</li>
+          <li>Get your inspiration — pieces designed for the urban.</li>
+          <li>El Patron. Art of War. Wear what you believe.</li>
+          <li>Self-expression is a kind of art.</li>
+          <li>Premium. Local. Unapologetic.</li>
+          <li>Free shipping on orders over R4,500.</li>
+        </ul>
+      </div>
+      <div class="voice-card dont">
+        <div class="voice-header">
+          <div class="voice-dot dont"></div>
+          <span class="voice-head-txt">Not Like This</span>
+        </div>
+        <ul class="voice-list">
+          <li>Check out our amazing new range of clothing items.</li>
+          <li>We have a variety of options for your fashion needs.</li>
+          <li>Quality products at affordable prices.</li>
+          <li>Buy now and save big on selected items!</li>
+          <li>Our friendly team is here to help you today.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================
+     FOOTER
+====================================================== -->
+<footer style="padding:var(--sp-24) 0 var(--sp-16);border-top:1px solid var(--border)">
+  <div class="container">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:var(--sp-8)">
+      <div>
+        <div style="font-family:var(--font-display);font-size:clamp(3rem,8vw,6rem);font-weight:900;text-transform:uppercase;line-height:.85;margin-bottom:var(--sp-4)">
+          PATRON<br><span style="color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.18)">DESIGN</span>
+        </div>
+        <div style="font-family:var(--font-mono);font-size:var(--text-xs);color:var(--text-faint);letter-spacing:.15em">
+          South African Streetwear Design System
+        </div>
+      </div>
+      <div style="text-align:right;font-family:var(--font-mono);font-size:var(--text-xs);line-height:1.9">
+        <div style="color:var(--text-faint)">Inspired by</div>
+        <div style="color:var(--text-muted)">Cozziano · Balatron Studio · Big Boss</div>
+        <div style="color:var(--text-faint);margin-top:var(--sp-1)">v1.0.0 — 2026</div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

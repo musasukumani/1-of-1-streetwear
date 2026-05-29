@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Confirmed — 1 OF 1 Streetwear</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="announce" role="status">
+  <div class="announce-track">
+    <span>Free delivery on all orders over R4,500</span>
+    <span>New Drop — Winter 2026 Collection</span>
+    <span>Premium. Local. Unapologetic.</span>
+    <span>Only One Made For You</span>
+    <span>Free delivery on all orders over R4,500</span>
+    <span>New Drop — Winter 2026 Collection</span>
+    <span>Premium. Local. Unapologetic.</span>
+    <span>Only One Made For You</span>
+  </div>
+</div>
+<header>
+  <nav class="site-nav" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="index.html" class="nav-logo" aria-label="1 OF 1 Home">1 <em>OF</em> 1</a>
+        <ul class="nav-links" role="list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button class="nav-btn" aria-label="Shopping cart"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <div class="container">
+    <div class="success-page">
+      <div class="success-inner" id="successContent">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-bottom">
+      <p>© 2026 1 OF 1 Streetwear. All rights reserved.</p>
+      <span>Designed in South Africa · Built with purpose</span>
+    </div>
+  </div>
+</footer>
+
+<style>.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}</style>
+<script src="animations.js"></script>
+<script src="cart.js"></script>
+<script>
+const fmt = n => 'R ' + n.toLocaleString('en-ZA');
+
+const order = (() => {
+  try { return JSON.parse(localStorage.getItem('1of1_last_order')); }
+  catch { return null; }
+})();
+
+const el = document.getElementById('successContent');
+
+if (!order) {
+  el.innerHTML = `
+    <h1 class="success-title">Thanks for<br><span class="g">Shopping</span></h1>
+    <p class="success-sub">Your order has been placed. Check your email for your confirmation.</p>
+    <div class="success-btns">
+      <a href="shop.html" class="btn btn-fire btn-lg">Back to Shop</a>
+      <a href="track-order.html" class="btn btn-dark btn-lg">Track Order</a>
+    </div>`;
+} else {
+  const deliveryDays = order.delivery === 'express' ? '1–2' : '3–5';
+
+  el.innerHTML = `
+    <div class="success-icon">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="20 6 9 17 4 12"/>
+      </svg>
+    </div>
+    <div class="success-title">Order<br><span class="g">Confirmed</span></div>
+    <p class="success-sub">
+      Thank you, ${order.name.split(' ')[0]}. Your order is confirmed and being prepared.
+      A confirmation email will be sent to <strong>${order.email}</strong>.
+    </p>
+    <div class="success-order-num">Order Number</div>
+    <div class="success-order-val">${order.orderNum}</div>
+    <div class="success-details">
+      <div class="success-detail-row">
+        <span class="success-detail-label">Delivery Address</span>
+        <span>${order.address}</span>
+      </div>
+      <div class="success-detail-row">
+        <span class="success-detail-label">Delivery Method</span>
+        <span>${order.delivery === 'express' ? 'Express' : 'Standard'} · ${deliveryDays} business days</span>
+      </div>
+      <div class="success-detail-row">
+        <span class="success-detail-label">Items</span>
+        <span>${order.items.map(i => `${i.name} (×${i.qty})`).join(', ')}</span>
+      </div>
+      <div class="success-detail-row">
+        <span class="success-detail-label">Shipping</span>
+        <span>${order.shipping === 0 ? 'FREE' : fmt(order.shipping)}</span>
+      </div>
+      <div class="success-detail-row">
+        <span class="success-detail-label">Order Total</span>
+        <span style="font-family:var(--display);font-weight:900">${fmt(order.total)}</span>
+      </div>
+    </div>
+    <div class="success-btns">
+      <a href="shop.html" class="btn btn-fire btn-lg">Continue Shopping</a>
+      <a href="track-order.html" class="btn btn-dark btn-lg">Track Order</a>
+    </div>`;
+}
+</script>
+</body>
+</html>

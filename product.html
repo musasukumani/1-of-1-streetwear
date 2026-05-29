@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product — 1 OF 1 Streetwear</title>
+  <meta name="description" content="1 OF 1 Streetwear — Premium South African streetwear.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* ---- BREADCRUMB ---- */
+    .breadcrumb {
+      display: flex; align-items: center; gap: var(--sp-2);
+      padding: var(--sp-6) 0 0;
+      font-family: var(--mono); font-size: 0.7rem;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--faint);
+    }
+    .breadcrumb a { color: var(--faint); text-decoration: none; }
+    .breadcrumb a:hover { color: var(--text); }
+    .breadcrumb-sep { opacity: 0.4; }
+    .breadcrumb-current { color: var(--text); }
+
+    /* ---- PRODUCT LAYOUT ---- */
+    .product-section { padding: var(--sp-10) 0 var(--sp-24); }
+    .product-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--sp-16);
+      align-items: start;
+    }
+    @media (max-width: 768px) {
+      .product-grid { grid-template-columns: 1fr; gap: var(--sp-8); }
+    }
+
+    /* ---- IMAGE ---- */
+    .product-img-wrap {
+      position: relative;
+      aspect-ratio: 1;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .product-img-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover; display: block;
+    }
+    .product-img-badge {
+      position: absolute; top: var(--sp-4); left: var(--sp-4);
+    }
+
+    /* ---- DETAILS ---- */
+    .product-details-col { padding-top: var(--sp-2); }
+    .product-name {
+      font-family: var(--display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 900; line-height: 1;
+      text-transform: uppercase; letter-spacing: -0.02em;
+      margin: var(--sp-2) 0 var(--sp-6);
+    }
+    .product-price-row {
+      display: flex; align-items: baseline; gap: var(--sp-3);
+      margin-bottom: var(--sp-8);
+    }
+    .product-price {
+      font-family: var(--display);
+      font-size: 1.75rem; font-weight: 900;
+    }
+    .product-price.sale { color: var(--fire); }
+    .product-old-price {
+      font-family: var(--mono); font-size: 0.85rem;
+      color: var(--faint); text-decoration: line-through;
+    }
+
+    .product-desc {
+      font-size: 0.95rem; line-height: 1.75;
+      color: var(--muted);
+      margin-bottom: var(--sp-8);
+    }
+
+    /* ---- OPTIONS ---- */
+    .product-option-group { margin-bottom: var(--sp-6); }
+    .product-option-label {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: var(--mono); font-size: 0.7rem;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--faint); margin-bottom: var(--sp-3);
+    }
+    .product-option-label a {
+      color: var(--fire); text-decoration: none; font-size: 0.65rem;
+    }
+    .product-option-label a:hover { text-decoration: underline; }
+
+    .color-swatches { display: flex; gap: var(--sp-2); flex-wrap: wrap; }
+    .color-swatch {
+      width: 32px; height: 32px; border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer; transition: border-color 0.2s;
+      outline: none;
+    }
+    .color-swatch:hover,
+    .color-swatch.active { border-color: var(--text); }
+    .color-swatch.black { background: #111; }
+    .color-swatch.white { background: #f5f5f3; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.15); }
+    .color-swatch.charcoal { background: #3a3a3a; }
+    .color-swatch.olive { background: #5c5c3d; }
+    .color-swatch.fire-red { background: var(--fire); }
+    .color-swatch.indigo { background: #2e3e6e; }
+    .color-swatch.grey { background: #888; }
+
+    .size-buttons { display: flex; gap: var(--sp-2); flex-wrap: wrap; }
+    .size-btn {
+      min-width: 48px; height: 44px;
+      padding: 0 var(--sp-3);
+      border: 1px solid var(--border);
+      background: transparent; color: var(--text);
+      font-family: var(--mono); font-size: 0.75rem;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      cursor: pointer; transition: border-color 0.2s, background 0.2s;
+    }
+    .size-btn:hover { border-color: var(--text); }
+    .size-btn.active { border-color: var(--text); background: var(--text); color: var(--bg); }
+    .size-btn.unavailable {
+      opacity: 0.3; cursor: not-allowed;
+      text-decoration: line-through;
+    }
+
+    /* ---- CTA ---- */
+    .product-cta { margin-top: var(--sp-8); display: flex; flex-direction: column; gap: var(--sp-3); }
+    .btn-full { width: 100%; justify-content: center; }
+    .sold-out-note {
+      font-family: var(--mono); font-size: 0.7rem;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--faint); text-align: center;
+    }
+
+    /* ---- DELIVERY ---- */
+    .delivery-section {
+      margin-top: var(--sp-10);
+      border-top: 1px solid var(--border);
+      padding-top: var(--sp-6);
+    }
+    .delivery-title {
+      font-family: var(--mono); font-size: 0.7rem;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--faint); margin-bottom: var(--sp-4);
+    }
+    .delivery-row {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      padding: var(--sp-3) 0;
+      border-bottom: 1px solid var(--border);
+      gap: var(--sp-4);
+    }
+    .delivery-row:last-child { border-bottom: none; }
+    .delivery-type {
+      font-family: var(--display); font-size: 0.8rem;
+      font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    .delivery-desc {
+      font-family: var(--mono); font-size: 0.65rem;
+      letter-spacing: 0.06em; color: var(--faint);
+      margin-top: 2px;
+    }
+    .delivery-cost {
+      font-family: var(--mono); font-size: 0.72rem;
+      letter-spacing: 0.08em; color: var(--text);
+      white-space: nowrap;
+    }
+    .delivery-cost.free { color: var(--fire); }
+
+    /* ---- DETAILS ACCORDION ---- */
+    .product-details-list {
+      margin-top: var(--sp-8);
+      border-top: 1px solid var(--border);
+    }
+    .detail-row {
+      display: flex; justify-content: space-between;
+      padding: var(--sp-3) 0;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--mono); font-size: 0.72rem;
+      letter-spacing: 0.06em;
+    }
+    .detail-label { color: var(--faint); text-transform: uppercase; }
+    .detail-value { color: var(--text); }
+
+    /* ---- NOT FOUND ---- */
+    .not-found {
+      text-align: center; padding: var(--sp-24) 0;
+    }
+    .not-found h1 {
+      font-family: var(--display); font-size: 3rem;
+      font-weight: 900; text-transform: uppercase; margin-bottom: var(--sp-4);
+    }
+  </style>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<!-- Custom cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Mobile navigation -->
+<nav class="mobile-nav" id="mobileNav" aria-hidden="true">
+  <div class="mobile-nav-head">
+    <span class="nav-logo">1 <em>OF</em> 1</span>
+    <button class="nav-btn" id="closeMenu" aria-label="Close navigation menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M18 6 6 18M6 6l12 12"/>
+      </svg>
+    </button>
+  </div>
+  <div class="mobile-nav-links">
+    <a href="index.html">Home</a>
+    <a href="shop.html" class="active">Shop</a>
+    <a href="contact.html">Contact Us</a>
+  </div>
+  <div class="mobile-nav-foot">1 OF 1 · Premium SA Streetwear · W'26</div>
+</nav>
+
+<!-- Announcement bar -->
+<div class="announce" role="status">
+  <div class="announce-track">
+    <span>Free delivery on all orders over R4,500</span>
+    <span>New Drop — Winter 2026 Collection</span>
+    <span>Premium. Local. Unapologetic.</span>
+    <span>Only One Made For You</span>
+    <span>Free delivery on all orders over R4,500</span>
+    <span>New Drop — Winter 2026 Collection</span>
+    <span>Premium. Local. Unapologetic.</span>
+    <span>Only One Made For You</span>
+  </div>
+</div>
+
+<!-- Navigation -->
+<header>
+  <nav class="site-nav" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="index.html" class="nav-logo" aria-label="1 OF 1 Home">1 <em>OF</em> 1</a>
+        <ul class="nav-links" role="list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="shop.html" class="active">Shop</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button class="nav-btn" aria-label="Search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+            </svg>
+          </button>
+          <button class="nav-btn" aria-label="Shopping cart">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/>
+              <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+            </svg>
+          </button>
+          <button class="hamburger" id="openMenu" aria-label="Open navigation menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main id="main-content">
+  <div class="container">
+    <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Home</a>
+      <span class="breadcrumb-sep">/</span>
+      <a href="shop.html">Shop</a>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-current" id="breadcrumbName">Product</span>
+    </nav>
+  </div>
+
+  <section class="product-section">
+    <div class="container">
+      <div class="product-grid" id="productGrid">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer class="site-footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-top" data-stagger="80">
+      <div class="footer-brand-col">
+        <div class="footer-brand-name">1 <span class="g">OF</span><br>1</div>
+        <div class="footer-desc">
+          South African Streetwear<br>
+          Johannesburg · Cape Town<br>
+          Winter 2026 Collection
+        </div>
+        <div class="footer-socials">
+          <a href="#" aria-label="Instagram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="2" y="2" width="20" height="20" rx="5"/>
+              <circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/>
+            </svg>
+          </a>
+          <a href="#" aria-label="TikTok">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/>
+            </svg>
+          </a>
+          <a href="#" aria-label="X">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M4 4l16 16M4 20 20 4"/>
+            </svg>
+          </a>
+          <a href="#" aria-label="Facebook">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Info</h4>
+        <ul>
+          <li><a href="index.html#story">Our Story</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="size-guide.html">Size Guide</a></li>
+          <li><a href="track-order.html">Track Order</a></li>
+          <li><a href="returns.html">Returns</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="terms-of-use.html">Terms of Use</a></li>
+          <li><a href="shipping-policy.html">Shipping Policy</a></li>
+          <li><a href="refund-policy.html">Refund Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 1 OF 1 Streetwear. All rights reserved.</p>
+      <span>Designed in South Africa · Built with purpose</span>
+    </div>
+  </div>
+</footer>
+
+<style>.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}</style>
+
+<script src="animations.js"></script>
+<script src="cart.js"></script>
+<script src="search.js"></script>
+<script>
+const PRODUCTS = {
+  'originals-tee': {
+    name: 'The Originals\nGraphic Tee',
+    category: 'T-Shirts',
+    price: 849,
+    img: 'originals-tee.jpg',
+    badge: 'New Drop',
+    badgeClass: 'badge-new',
+    colors: ['black', 'white'],
+    colorNames: { black: 'Black', white: 'White' },
+    sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+    material: '100% Heavy Cotton',
+    fit: 'Oversized',
+    description: 'The piece that started it all — screen-printed in Joburg with a heavyweight 100% cotton build that holds its shape wash after wash. Worn oversized, worn with intention, this tee carries the energy of where 1 OF 1 was born. It speaks before you do.',
+  },
+  'patron-hoodie': {
+    name: 'Patron\nHeavyweight Hoodie',
+    category: 'Hoodies',
+    price: 1399,
+    img: 'patron-hoodie.jpg',
+    badge: 'Premium',
+    badgeClass: 'badge-gold',
+    colors: ['black', 'charcoal'],
+    colorNames: { black: 'Black', charcoal: 'Charcoal' },
+    sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+    material: '400GSM Fleece Cotton',
+    fit: 'Relaxed',
+    description: 'Built for the cold Joburg winters and the ones who don\'t fold. 400GSM fleece construction gives this hoodie a weight and warmth that sets it apart from anything mass-produced. Premium in every sense — from the stitching to the statement.',
+  },
+  'street-art-tracksuit': {
+    name: 'Street Art\nTracksuit',
+    category: 'Matching Sets',
+    price: 1999,
+    img: 'street-art-tracksuit.jpg',
+    badge: 'New Drop',
+    badgeClass: 'badge-new',
+    colors: ['black'],
+    colorNames: { black: 'Black' },
+    sizes: ['S', 'M', 'L', 'XL'],
+    material: 'Cotton-Poly Blend',
+    fit: 'Regular',
+    description: 'Inspired by the walls of Soweto and the energy they carry. The matching set is cut for movement and styled for the culture — top and bottom designed as one, worn as a statement. Limited to this season only.',
+  },
+  'signature-bomber': {
+    name: '1/1 Signature\nBomber',
+    category: 'Jackets',
+    price: 2499,
+    img: 'signature-bomber.jpg',
+    badge: 'Limited',
+    badgeClass: 'badge-limited',
+    colors: ['black'],
+    colorNames: { black: 'Black' },
+    sizes: ['S', 'M', 'L', 'XL'],
+    material: 'Satin Shell, Rib Cuffs',
+    fit: 'Regular',
+    description: 'Only one was made. The 1/1 Signature Bomber is the pinnacle of the collection — a satin-shell construction with ribbed cuffs and a fit that commands every room. This is not a jacket. This is a declaration.',
+  },
+  'void-hoodie': {
+    name: 'Void\nPullover Hoodie',
+    category: 'Hoodies',
+    price: 1199,
+    img: 'void-hoodie.jpg',
+    badge: null,
+    colors: ['black'],
+    colorNames: { black: 'Black' },
+    sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+    material: '350GSM Fleece Cotton',
+    fit: 'Oversized',
+    description: 'Stripped back and designed for those who let their presence speak. A 350GSM cotton fleece build with a clean silhouette that works in every setting — from the block to the boardroom. No graphics, no noise — just quality.',
+  },
+  'foundation-cargo': {
+    name: 'Foundation\nCargo Pants',
+    category: 'Bottoms',
+    price: 1299,
+    img: 'foundation-cargo.jpg',
+    badge: null,
+    colors: ['black', 'olive'],
+    colorNames: { black: 'Black', olive: 'Olive' },
+    sizes: ['28', '30', '32', '34'],
+    material: 'Heavy Twill Cotton',
+    fit: 'Relaxed Cargo',
+    description: 'The base of every strong outfit starts here. Heavy twill cotton construction with a relaxed cargo fit and deep utility pockets built for real life. Designed to last seasons, not just one.',
+  },
+  'ghost-writer-tee': {
+    name: 'Ghost Writer\nEssential Tee',
+    category: 'T-Shirts',
+    price: 440,
+    oldPrice: 550,
+    img: 'ghost-writer-tee.jpg',
+    badge: 'Sale',
+    badgeClass: 'badge-sale',
+    colors: ['black', 'white'],
+    colorNames: { black: 'Black', white: 'White' },
+    sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+    material: '100% Cotton',
+    fit: 'Regular',
+    description: 'The tee that works behind the scenes, making every fit look like it was planned. A 100% cotton regular-fit build that layers perfectly or holds its own as the main piece. On sale now while stock lasts.',
+  },
+  'urban-prophet-cap': {
+    name: 'Urban Prophet\nFitted Cap',
+    category: 'Accessories',
+    price: 549,
+    img: 'urban-prophet-cap.jpg',
+    badge: 'Sold Out',
+    badgeClass: 'badge-sold',
+    soldOut: true,
+    colors: ['black'],
+    colorNames: { black: 'Black' },
+    sizes: ['One Size'],
+    material: 'Structured Wool Blend',
+    fit: 'Fitted',
+    description: 'Worn by those who move with purpose. A structured wool-blend construction with a fitted silhouette that stays sharp no matter where the day takes you. One size, one statement.',
+  },
+  'fire-season-crewneck': {
+    name: 'Fire Season\nCrewneck',
+    category: 'Hoodies',
+    price: 1099,
+    img: 'fire-season-crewneck.jpg',
+    badge: 'New Drop',
+    badgeClass: 'badge-new',
+    colors: ['black', 'fire-red'],
+    colorNames: { black: 'Black', 'fire-red': 'Fire Red' },
+    sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+    material: '350GSM Fleece Cotton',
+    fit: 'Regular',
+    description: 'When the temperature drops, the Fire Season rises. A 350GSM fleece crewneck built with a regular fit and a warmth that matches its name. Available in Black and Fire Red — two colourways, one energy.',
+  },
+  'heritage-denim': {
+    name: 'Heritage\nDenim Jacket',
+    category: 'Jackets',
+    price: 2199,
+    img: 'heritage-denim.jpg',
+    badge: 'Premium',
+    badgeClass: 'badge-gold',
+    colors: ['indigo', 'black'],
+    colorNames: { indigo: 'Indigo', black: 'Black' },
+    sizes: ['S', 'M', 'L', 'XL'],
+    material: '12oz Selvedge Denim',
+    fit: 'Classic',
+    description: 'Sewn from 12oz selvedge denim and built to age with you. The Heritage Jacket takes a classic silhouette and gives it the weight and permanence of something worth keeping. This is the piece your wardrobe has been waiting for.',
+  },
+  'concrete-board-shorts': {
+    name: 'Concrete\nBoard Shorts',
+    category: 'Bottoms',
+    price: 599,
+    img: 'concrete-board-shorts.jpg',
+    badge: null,
+    colors: ['grey', 'black'],
+    colorNames: { grey: 'Grey', black: 'Black' },
+    sizes: ['28', '30', '32', '34'],
+    material: 'Quick-Dry Nylon',
+    fit: 'Relaxed',
+    description: 'Engineered for the streets as much as the sun. Quick-dry nylon construction with a relaxed fit that moves with you whether you\'re at the court or the coast. The detail is in the fabric — the energy is all yours.',
+  },
+  'signal-jogger-set': {
+    name: 'Signal\nJogger Set',
+    category: 'Matching Sets',
+    price: 1799,
+    img: 'signal-jogger-set.jpg',
+    badge: 'New Drop',
+    badgeClass: 'badge-new',
+    colors: ['black', 'grey'],
+    colorNames: { black: 'Black', grey: 'Grey' },
+    sizes: ['S', 'M', 'L', 'XL'],
+    material: 'Cotton-Poly French Terry',
+    fit: 'Relaxed',
+    description: 'Matching doesn\'t mean uniform — the Signal Set is a two-piece built for those who coordinate with intention. French terry cotton-poly construction with a relaxed fit that\'s equal parts comfortable and considered. New this season, limited in supply.',
+  },
+};
+
+function formatPrice(n) {
+  return 'R ' + n.toLocaleString('en-ZA');
+}
+
+function render(p) {
+  const nameHtml = p.name.replace(/\n/g, '<br>');
+  const isSoldOut = !!p.soldOut;
+
+  // Colors
+  const colorsHtml = p.colors.map((c, i) =>
+    `<button class="color-swatch ${c}${i === 0 ? ' active' : ''}" title="${p.colorNames[c]}" aria-label="${p.colorNames[c]}" onclick="selectColor(this)"></button>`
+  ).join('');
+
+  // Sizes
+  const sizesHtml = p.sizes.map((s, i) =>
+    `<button class="size-btn${i === 0 && !isSoldOut ? ' active' : ''}${isSoldOut ? ' unavailable' : ''}" onclick="selectSize(this)">${s}</button>`
+  ).join('');
+
+  // Badge
+  const badgeHtml = p.badge
+    ? `<div class="product-img-badge"><span class="badge ${p.badgeClass}">${p.badge}</span></div>`
+    : '';
+
+  // Price
+  const priceHtml = p.oldPrice
+    ? `<span class="product-price sale">${formatPrice(p.price)}</span><span class="product-old-price">${formatPrice(p.oldPrice)}</span>`
+    : `<span class="product-price">${formatPrice(p.price)}</span>`;
+
+  // CTA
+  const ctaHtml = isSoldOut
+    ? `<div class="product-cta">
+        <button class="btn btn-dark btn-lg btn-full" disabled style="opacity:0.4;cursor:not-allowed;">Sold Out</button>
+        <p class="sold-out-note">Notify me when back in stock</p>
+       </div>`
+    : `<div class="product-cta">
+        <button class="btn btn-fire btn-lg btn-full" id="addToCartBtn" onclick="addToCart()">Add to Cart</button>
+       </div>`;
+
+  document.getElementById('productGrid').innerHTML = `
+    <div class="product-image-col" data-fade="left">
+      <div class="product-img-wrap">
+        <img src="${p.img}" alt="${p.name.replace(/\n/g, ' ')}">
+        ${badgeHtml}
+      </div>
+    </div>
+    <div class="product-details-col" data-fade="right">
+      <div class="sec-eyebrow">${p.category}</div>
+      <h1 class="product-name">${nameHtml}</h1>
+      <div class="product-price-row">${priceHtml}</div>
+
+      <p class="product-desc">${p.description}</p>
+
+      <div class="product-option-group">
+        <div class="product-option-label"><span>Colour</span></div>
+        <div class="color-swatches">${colorsHtml}</div>
+      </div>
+
+      <div class="product-option-group">
+        <div class="product-option-label">
+          <span>Size</span>
+          <a href="size-guide.html">Size Guide</a>
+        </div>
+        <div class="size-buttons">${sizesHtml}</div>
+      </div>
+
+      ${ctaHtml}
+
+      <div class="delivery-section">
+        <div class="delivery-title">Delivery & Returns</div>
+        <div class="delivery-row">
+          <div>
+            <div class="delivery-type">Standard Delivery</div>
+            <div class="delivery-desc">3–5 business days · Nationwide</div>
+          </div>
+          <div class="delivery-cost">R 80</div>
+        </div>
+        <div class="delivery-row">
+          <div>
+            <div class="delivery-type">Express Delivery</div>
+            <div class="delivery-desc">1–2 business days · Joburg & Cape Town</div>
+          </div>
+          <div class="delivery-cost">R 150</div>
+        </div>
+        <div class="delivery-row">
+          <div>
+            <div class="delivery-type">Free Delivery</div>
+            <div class="delivery-desc">On all orders over R 4,500</div>
+          </div>
+          <div class="delivery-cost free">FREE</div>
+        </div>
+        <div class="delivery-row">
+          <div>
+            <div class="delivery-type">Returns</div>
+            <div class="delivery-desc">30-day returns on unworn items</div>
+          </div>
+          <div class="delivery-cost">Free</div>
+        </div>
+      </div>
+
+      <div class="product-details-list">
+        <div class="detail-row">
+          <span class="detail-label">Material</span>
+          <span class="detail-value">${p.material}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Fit</span>
+          <span class="detail-value">${p.fit}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Made in</span>
+          <span class="detail-value">South Africa</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Collection</span>
+          <span class="detail-value">Winter 2026</span>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function selectColor(el) {
+  el.closest('.color-swatches').querySelectorAll('.color-swatch').forEach(s => s.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function selectSize(el) {
+  if (el.classList.contains('unavailable')) return;
+  el.closest('.size-buttons').querySelectorAll('.size-btn').forEach(s => s.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// Boot
+const params = new URLSearchParams(window.location.search);
+const id = params.get('id');
+const product = PRODUCTS[id];
+
+if (product) {
+  const displayName = product.name.replace(/\n/g, ' ');
+  document.title = displayName + ' — 1 OF 1 Streetwear';
+  document.querySelector('meta[name="description"]').content = displayName + ' — Premium South African streetwear by 1 OF 1.';
+  document.getElementById('breadcrumbName').textContent = displayName;
+  render(product);
+}
+
+function addToCart() {
+  if (!product) return;
+  const sizeBtn = document.querySelector('.size-btn.active');
+  const colorBtn = document.querySelector('.color-swatch.active');
+  if (!sizeBtn) {
+    Cart._toast('Please select a size first');
+    document.querySelector('.size-buttons')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    return;
+  }
+  const size  = sizeBtn.textContent.trim();
+  const color = colorBtn ? colorBtn.title : product.colorNames[product.colors[0]];
+  Cart.add({
+    id:    id,
+    name:  product.name,
+    price: product.price,
+    img:   product.img
+  }, size, color);
+}
+
+if (!product) {
+  document.title = 'Product Not Found — 1 OF 1 Streetwear';
+  document.getElementById('productGrid').innerHTML = `
+    <div class="not-found" style="grid-column:1/-1">
+      <h1>Product not found</h1>
+      <p style="color:var(--faint);margin-bottom:var(--sp-8)">This item doesn't exist or may have been removed.</p>
+      <a href="shop.html" class="btn btn-fire">Back to Shop</a>
+    </div>
+  `;
+}
+</script>
+
+</body>
+</html>

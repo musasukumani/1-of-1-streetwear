@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shipping Policy — 1 OF 1 Streetwear</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .policy-hero { padding: var(--sp-16) 0 var(--sp-10); border-bottom: 1px solid var(--border); }
+    .policy-hero h1 { font-family: var(--display); font-size: clamp(2.5rem,6vw,4.5rem); font-weight: 900; text-transform: uppercase; line-height: 1; }
+    .policy-body { padding: var(--sp-16) 0 var(--sp-24); max-width: 720px; }
+    .policy-section { margin-bottom: var(--sp-12); }
+    .policy-section h2 { font-family: var(--display); font-size: 1.1rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: var(--sp-5); padding-bottom: var(--sp-3); border-bottom: 1px solid var(--border); }
+    .policy-section p { font-size: 0.92rem; line-height: 1.75; color: var(--muted); margin-bottom: var(--sp-4); }
+    .policy-section ul { margin: 0 0 var(--sp-4) var(--sp-5); }
+    .policy-section ul li { font-size: 0.92rem; line-height: 1.75; color: var(--muted); margin-bottom: var(--sp-2); }
+    .shipping-table-wrap { overflow-x: auto; margin-bottom: var(--sp-6); }
+    table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.04em; }
+    thead tr { border-bottom: 2px solid var(--border); }
+    th { padding: var(--sp-3) var(--sp-4); text-align: left; text-transform: uppercase; color: var(--faint); font-weight: 400; }
+    td { padding: var(--sp-3) var(--sp-4); border-bottom: 1px solid var(--border); color: var(--text); }
+    tbody tr:hover { background: var(--bg-2); }
+    td:first-child { font-family: var(--display); font-weight: 900; font-size: 0.85rem; }
+    .highlight { color: var(--fire); font-weight: 700; }
+    .info-box { background: var(--bg-2); border: 1px solid var(--border); border-left: 3px solid var(--fire); padding: var(--sp-4) var(--sp-5); margin-bottom: var(--sp-6); }
+    .info-box p { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.04em; color: var(--muted); margin: 0; line-height: 1.6; }
+    .last-updated { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.08em; color: var(--faint); text-transform: uppercase; margin-bottom: var(--sp-10); }
+  </style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<nav class="mobile-nav" id="mobileNav" aria-hidden="true">
+  <div class="mobile-nav-head">
+    <span class="nav-logo">1 <em>OF</em> 1</span>
+    <button class="nav-btn" id="closeMenu" aria-label="Close navigation menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div class="mobile-nav-links">
+    <a href="index.html">Home</a><a href="shop.html">Shop</a><a href="contact.html">Contact Us</a>
+  </div>
+  <div class="mobile-nav-foot">1 OF 1 · Premium SA Streetwear · W'26</div>
+</nav>
+<div class="announce" role="status">
+  <div class="announce-track">
+    <span>Free delivery on all orders over R4,500</span><span>New Drop — Winter 2026 Collection</span>
+    <span>Premium. Local. Unapologetic.</span><span>Only One Made For You</span>
+    <span>Free delivery on all orders over R4,500</span><span>New Drop — Winter 2026 Collection</span>
+    <span>Premium. Local. Unapologetic.</span><span>Only One Made For You</span>
+  </div>
+</div>
+<header>
+  <nav class="site-nav" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="index.html" class="nav-logo" aria-label="1 OF 1 Home">1 <em>OF</em> 1</a>
+        <ul class="nav-links" role="list">
+          <li><a href="index.html">Home</a></li><li><a href="shop.html">Shop</a></li><li><a href="contact.html">Contact Us</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button class="nav-btn" aria-label="Search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></button>
+          <button class="nav-btn" aria-label="Shopping cart"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg></button>
+          <button class="hamburger" id="openMenu" aria-label="Open navigation menu" aria-expanded="false"><span></span><span></span><span></span></button>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <div class="container">
+    <div class="policy-hero" data-fade>
+      <div class="sec-eyebrow">Policy</div>
+      <h1>Shipping<br><span class="g">Policy</span></h1>
+    </div>
+    <div class="policy-body">
+      <p class="last-updated">Last updated: May 2026</p>
+
+      <div class="policy-section" data-fade>
+        <h2>Delivery Options & Rates</h2>
+        <div class="shipping-table-wrap">
+          <table>
+            <thead>
+              <tr><th>Option</th><th>Timeframe</th><th>Cost</th><th>Coverage</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Standard</td><td>3–5 business days</td><td>R 80</td><td>Nationwide</td></tr>
+              <tr><td>Express</td><td>1–2 business days</td><td>R 150</td><td>Joburg & Cape Town</td></tr>
+              <tr><td>Free Delivery</td><td>3–5 business days</td><td class="highlight">FREE</td><td>Orders over R 4,500</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="info-box">
+          <p>All delivery timeframes are calculated from the date of dispatch, not the date of order. Orders placed before 12:00 PM on a business day are typically dispatched the same day.</p>
+        </div>
+      </div>
+
+      <div class="policy-section" data-fade>
+        <h2>Order Processing</h2>
+        <p>Orders are processed on business days (Monday to Friday, excluding South African public holidays). Orders placed on weekends or public holidays will be processed on the next business day.</p>
+        <p>Processing time is typically 1–2 business days before dispatch. During high-demand periods (new drops, sales), processing may take an additional 1–2 business days.</p>
+      </div>
+
+      <div class="policy-section" data-fade>
+        <h2>Where We Ship</h2>
+        <p>We currently ship to all major towns and cities across South Africa, including Johannesburg, Cape Town, Durban, Pretoria, Port Elizabeth, Bloemfontein, and beyond.</p>
+        <p>We do not currently offer international shipping. Subscribe to our newsletter to be notified when international shipping becomes available.</p>
+      </div>
+
+      <div class="policy-section" data-fade>
+        <h2>Tracking Your Order</h2>
+        <p>Once your order is dispatched, you will receive an email with a tracking number and a link to track your parcel in real time. You can also track your order on our <a href="track-order.html" style="color:var(--fire);">Track Order</a> page.</p>
+      </div>
+
+      <div class="policy-section" data-fade>
+        <h2>Delivery Issues</h2>
+        <p>If your order hasn't arrived within the expected timeframe, please first check your tracking link. If the issue persists, contact us within 14 days of the expected delivery date and we will investigate with the courier on your behalf.</p>
+        <p>1 OF 1 is not responsible for delays caused by incorrect delivery addresses provided at checkout. Please double-check your address before placing an order.</p>
+      </div>
+
+      <div class="policy-section" data-fade>
+        <h2>Questions?</h2>
+        <a href="contact.html" class="btn btn-fire">Contact Us</a>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-top" data-stagger="80">
+      <div class="footer-brand-col">
+        <div class="footer-brand-name">1 <span class="g">OF</span><br>1</div>
+        <div class="footer-desc">South African Streetwear<br>Johannesburg · Cape Town<br>Winter 2026 Collection</div>
+        <div class="footer-socials">
+          <a href="#" aria-label="1 OF 1 on Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg></a>
+          <a href="#" aria-label="1 OF 1 on TikTok"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg></a>
+          <a href="#" aria-label="1 OF 1 on X"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4l16 16M4 20 20 4"/></svg></a>
+          <a href="#" aria-label="1 OF 1 on Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Info</h4>
+        <ul>
+          <li><a href="index.html#story">Our Story</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="size-guide.html">Size Guide</a></li>
+          <li><a href="track-order.html">Track Order</a></li>
+          <li><a href="returns.html">Returns</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="terms-of-use.html">Terms of Use</a></li>
+          <li><a href="shipping-policy.html">Shipping Policy</a></li>
+          <li><a href="refund-policy.html">Refund Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 1 OF 1 Streetwear. All rights reserved.</p>
+      <span>Designed in South Africa · Built with purpose</span>
+    </div>
+  </div>
+</footer>
+<style>.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}</style>
+<script src="animations.js"></script>
+</body>
+</html>

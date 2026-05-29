@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop — 1 OF 1 Streetwear</title>
+  <meta name="description" content="Browse the full 1 OF 1 collection. Premium South African streetwear — tees, hoodies, tracksuits, jackets and accessories.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* ---- SHOP-SPECIFIC ---- */
+    .shop-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--sp-5);
+      margin-bottom: var(--sp-16);
+    }
+    @media (max-width: 1024px) { .shop-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 768px)  { .shop-grid { grid-template-columns: repeat(2, 1fr); gap: var(--sp-3); } }
+
+    .load-more {
+      text-align: center;
+      padding-bottom: var(--sp-8);
+    }
+    .load-more p {
+      font-family: var(--mono); font-size: 0.725rem;
+      letter-spacing: 0.12em; color: var(--faint);
+      text-transform: uppercase; margin-top: var(--sp-6);
+    }
+
+    /* Progress bar for "loaded items" */
+    .items-progress {
+      max-width: 200px; height: 2px;
+      background: var(--border); border-radius: 1px;
+      margin: 0 auto var(--sp-4);
+      overflow: hidden;
+    }
+    .items-progress-bar {
+      height: 100%; width: 75%;
+      background: var(--fire); border-radius: 1px;
+      transition: width 0.4s ease;
+    }
+
+    /* Filter bar separator */
+    .filter-sep {
+      border: none; height: 1px;
+      background: var(--border); margin-bottom: var(--sp-10);
+    }
+
+    /* Hidden product state */
+    .pcard.hidden-product { display: none; }
+  </style>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<!-- Custom cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Mobile navigation -->
+<nav class="mobile-nav" id="mobileNav" aria-hidden="true">
+  <div class="mobile-nav-head">
+    <span class="nav-logo">1 <em>OF</em> 1</span>
+    <button class="nav-btn" id="closeMenu" aria-label="Close navigation menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M18 6 6 18M6 6l12 12"/>
+      </svg>
+    </button>
+  </div>
+  <div class="mobile-nav-links">
+    <a href="index.html">Home</a>
+    <a href="shop.html" class="active">Shop</a>
+    <a href="contact.html">Contact Us</a>
+  </div>
+  <div class="mobile-nav-foot">1 OF 1 · Premium SA Streetwear · W'26</div>
+</nav>
+
+<!-- Announcement bar -->
+<div class="announce" role="status">
+  <div class="announce-track">
+    <span>Free delivery on all orders over R4,500</span>
+    <span>New Drop — Winter 2026 Collection</span>
+    <span>Premium. Local. Unapologetic.</span>
+    <span>Only One Made For You</span>
+    <span>Free delivery on all orders over R4,500</span>
+    <span>New Drop — Winter 2026 Collection</span>
+    <span>Premium. Local. Unapologetic.</span>
+    <span>Only One Made For You</span>
+  </div>
+</div>
+
+<!-- Navigation -->
+<header>
+  <nav class="site-nav" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="index.html" class="nav-logo" aria-label="1 OF 1 Home">1 <em>OF</em> 1</a>
+        <ul class="nav-links" role="list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="shop.html" class="active" aria-current="page">Shop</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button class="nav-btn" aria-label="Search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+            </svg>
+          </button>
+          <button class="nav-btn" aria-label="Shopping cart" style="position:relative">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/>
+              <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+            </svg>
+            <span class="cart-count" style="display:none"></span>
+          </button>
+          <button class="hamburger" id="openMenu" aria-label="Open navigation menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main id="main-content">
+
+  <!-- ========================================
+       PAGE HERO
+  ======================================== -->
+  <div class="page-hero" aria-label="Shop header">
+    <div class="page-hero-bg"></div>
+    <div class="page-hero-grid"></div>
+    <div class="container">
+      <div class="page-hero-content">
+        <p class="page-eye">Winter 2026 — Full Collection</p>
+        <h1>
+          The<br>
+          <span class="g">Shop</span>
+        </h1>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================
+       FILTER BAR
+  ======================================== -->
+  <div class="container">
+    <div class="filter-bar">
+      <div class="filter-top">
+        <span class="filter-count" id="item-count" aria-live="polite">12 items</span>
+        <select class="filter-sort" id="sortSelect" aria-label="Sort products">
+          <option value="default">Sort: Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="new">Newest First</option>
+        </select>
+      </div>
+      <div class="filter-tags" data-stagger="55" role="group" aria-label="Filter by category">
+        <button class="filter-tag active" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter-tag" data-filter="t-shirts" aria-pressed="false">T-Shirts</button>
+        <button class="filter-tag" data-filter="hoodies" aria-pressed="false">Hoodies</button>
+        <button class="filter-tag" data-filter="matching-sets" aria-pressed="false">Matching Sets</button>
+        <button class="filter-tag" data-filter="jackets" aria-pressed="false">Jackets</button>
+        <button class="filter-tag" data-filter="bottoms" aria-pressed="false">Bottoms</button>
+        <button class="filter-tag" data-filter="accessories" aria-pressed="false">Accessories</button>
+      </div>
+    </div>
+    <hr class="filter-sep">
+  </div>
+
+  <!-- ========================================
+       PRODUCTS GRID
+  ======================================== -->
+  <div class="container" style="padding-bottom: var(--sp-24);">
+    <div class="shop-grid" id="shopGrid" data-stagger="80" role="list">
+
+      <!-- 1 — Originals Tee (NEW) -->
+      <article class="pcard" data-category="t-shirts" data-price="849" data-new="true" role="listitem" tabindex="0">
+        <a class="pcard-link" href="product.html?id=originals-tee" aria-label="View The Originals Graphic Tee"></a>
+        <div class="pcard-img">
+          <img src="originals-tee.jpg" alt="The Originals Graphic Tee" class="pcard-photo" style="object-position: center 20%;">
+          <span class="pcard-badge"><span class="badge badge-new">New Drop</span></span>
+          <div class="pcard-overlay">
+            <button class="btn btn-fire btn-sm btn-full">Quick Add</button>
+          </div>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-cat">T-Shirts</div>
+          <div class="pcard-name">The Originals<br>Graphic Tee</div>
+          <div class="pcard-foot">
+            <span class="pcard-price">R 849</span>
+            <button class="btn-icon" aria-label="Add to cart">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/>
+                <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2 — Patron Hoodie (PREMIUM) -->
+      <article class="pcard" data-category="hoodies" data-price="1399" role="listitem" tabindex="0">
+        <a class="pcard-link" href="product.html?id=patron-hoodie" aria-label="View Patron Heavyweight Hoodie"></a>
+        <div class="pcard-img">
+          <img src="patron-hoodie.jpg" alt="Patron Heavyweight Hoodie" class="pcard-photo">
+          <span class="pcard-badge"><span class="badge badge-gold">Premium</span></span>
+          <div class="pcard-overlay">
+            <button class="btn btn-fire btn-sm btn-full">Quick Add</button>
+          </div>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-cat">Hoodies</div>
+          <div class="pcard-name">Patron<br>Heavyweight Hoodie</div>
+          <div class="pcard-foot">
+            <span class="pcard-price">R 1,399</span>
+            <button class="btn-icon" aria-label="Add to cart">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/>
+                <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3 — Street Art Tracksuit (NEW) -->
+      <article class="pcard" data-category="matching-sets" data-price="1999" data-new="true" role="listitem" tabindex="0">
+        <a class="pcard-link" href="product.html?id=street-art-tracksuit" aria-label="View Street Art Tracksuit"></a>
+        <div class="pcard-img">
+          <img src="street-art-tracksuit.jpg" alt="Street Art Tracksuit" class="pcard-photo">
+          <span class="pcard-badge"><span class="badge badge-new">New Drop</span></span>
+          <div class="pcard-overlay">
+            <button class="btn btn-fire btn-sm btn-full">Quick Add</button>
+          </div>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-cat">Matching Sets</div>
+          <div class="pcard-name">Street Art<br>Tracksuit</div>
+          <div class="pcard-foot">
+            <span class="pcard-price">R 1,999</span>
+            <button class="btn-icon" aria-label="Add to cart">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/>
+                <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4 — 1/1 Bomber (LIMITED) -->
+      <article class="pcard" data-category="jackets" data-price="2499" role="listitem" tabindex="0">
+        <a class="pcard-link" href="product.html?id=signature-bomber" aria-label="View 1/1 Signature Bomber"></a>
+        <div class="pcard-img">
+          <img src="signature-bomber.jpg" alt="1/1 Signature Bomber" class="pcard-photo">
+          <span class="pcard-badge"><span class="badge badge-limited">Limited</span></span>
+          <div class="pcard-overlay">
+            <button class="btn btn-gold btn-sm btn-full">Add to Cart</button>
+          </div>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-cat">Jackets</div>
+          <div class="pcard-name">1/1 Signature<br>Bomber</div>
+          <div class="pcard-foot">
+            <span class="pcard-price">R 2,499</span>
+            <button class="btn-icon" aria-label="Add to cart">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/>
+                <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5 — Ghost Writer Tee (SALE) -->
+      <article class="pcard" data-category="t-shirts" data-price="440" role="listitem" tabindex="0">
+        <a class="pcard-link" href="product.html?id=ghost-writer-tee" aria-label="View Ghost Writer Essential Tee"></a>
+        <div class="pcard-img">
+          <img src="ghost-writer-tee.jpg" alt="Ghost Writer Essential Tee" class="pcard-photo">
+          <span class="pcard-badge"><span class="badge badge-sale">Sale</span></span>
+          <div class="pcard-overlay">
+            <button class="btn btn-fire btn-sm btn-full">Quick Add</button>
+          </div>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-cat">T-Shirts</div>
+          <div class="pcard-name">Ghost Writer<br>Essential Tee</div>
+          <div class="pcard-foot">
+            <div style="display:flex; align-items:baseline; gap: 6px;">
+              <span class="pcard-price sale-price">R 440</span>
+              <span class="pcard-old">R 550</span>
+            </div>
+            <button class="btn-icon" aria-label="Add to cart">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/>
+                <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 6 — Void Hoodie -->
+      <article class="pcard" data-category="hoodies" data-price="1199" role="listitem" tabindex="0">
+        <a class="pcard-link" href="product.html?id=void-hoodie" aria-label="View Void Pullover Hoodie"></a>
+        <div class="pcard-img">
+          <img src="void-hoodie.jpg" alt="Void Pullover Hoodie" class="pcard-photo">
+          <div class="pcard-overlay">
+            <button class="btn btn-fire btn-sm btn-full">Quick Add</button>
+          </div>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-cat">Hoodies</div>
+          <div class="pcard-name">Void<br>Pullover Hoodie</div>
+          <div class="pcard-foot">
+            <span class="pcard-price">R 1,199</span>
+            <button class="btn-icon" aria-label="Add to cart">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/>
+                <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 7 — Urban Prophet Cap (SOLD OUT) -->
+      <article class="pcard is-sold" data-category="accessories" data-price="549" role="listitem" tabindex="0">
+        <a class="pcard-link" href="product.html?id=urban-prophet-cap" aria-label="View Urban Prophet Fitted Cap"></a>
+        <div class="pcard-img">
+          <img src="urban-prophet-cap.jpg" alt="Urban Prophet Fitted Cap" class="pcard-photo">
+          <span class="pcard-badge"><span class="badge badge-sold">Sold Out</span></span>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-cat">Accessories</div>
+          <div class="pcard-name">Urban Prophet<br>Fitted Cap</div>
+          <div class="pcard-foot">
+            <span class="pcard-price dim">R 549</span>
+            <button class="btn btn-outline btn-sm" style="padding: 6px 14px; font-size: 0.7rem;">Notify Me</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 8 — Foundation Cargo Pants -->
+      <article class="pcard" data-category="bottoms" data-price="1299" role="listitem" tabindex="0">
+        <a class="pcard-link" href="product.html?id=foundation-cargo" aria-label="View Foundation Cargo Pants"></a>
+        <div class="pcard-img">
+          <img src="foundation-cargo.jpg" alt="Foundation Cargo Pants" class="pcard-photo">
+          <div class="pcard-overlay">
+            <button class="btn btn-fire btn-sm btn-full">Quick Add</button>
+          </div>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-cat">Bottoms</div>
+          <div class="pcard-name">Foundation<br>Cargo Pants</div>
+          <div class="pcard-foot">
+            <span class="pcard-price">R 1,299</span>
+            <button class="btn-icon" aria-label="Add to cart">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/>
+                <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 9 — Fire Season Crewneck (NEW) -->
+      <article class="pcard" data-category="hoodies" data-price="1099" data-new="true" role="listitem" tabindex="0">
+        <a class="pcard-link" href="product.html?id=fire-season-crewneck" aria-label="View Fire Season Crewneck"></a>
+        <div class="pcard-img">
+          <img src="fire-season-crewneck.jpg" alt="Fire Season Crewneck" class="pcard-photo">
+          <span class="pcard-badge"><span class="badge badge-new">New Drop</span></span>
+          <div class="pcard-overlay">
+            <button class="btn btn-fire btn-sm btn-full">Quick Add</button>
+          </div>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-cat">Hoodies</div>
+          <div class="pcard-name">Fire Season<br>Crewneck</div>
+          <div class="pcard-foot">
+            <span class="pcard-price">R 1,099</span>
+            <button class="btn-icon" aria-label="Add to cart">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/>
+                <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 10 — Heritage Denim Jacket (PREMIUM) -->
+      <article class="pcard" data-category="jackets" data-price="2199" role="listitem" tabindex="0">
+        <a class="pcard-link" href="product.html?id=heritage-denim" aria-label="View Heritage Denim Jacket"></a>
+        <div class="pcard-img">
+          <img src="heritage-denim.jpg" alt="Heritage Denim Jacket" class="pcard-photo">
+          <span class="pcard-badge"><span class="badge badge-gold">Premium</span></span>
+          <div class="pcard-overlay">
+            <button class="btn btn-fire btn-sm btn-full">Quick Add</button>
+          </div>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-cat">Jackets</div>
+          <div class="pcard-name">Heritage<br>Denim Jacket</div>
+          <div class="pcard-foot">
+            <span class="pcard-price">R 2,199</span>
+            <button class="btn-icon" aria-label="Add to cart">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/>
+                <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 11 — Concrete Shorts -->
+      <article class="pcard" data-category="bottoms" data-price="599" role="listitem" tabindex="0">
+        <a class="pcard-link" href="product.html?id=concrete-board-shorts" aria-label="View Concrete Board Shorts"></a>
+        <div class="pcard-img">
+          <img src="concrete-board-shorts.jpg" alt="Concrete Board Shorts" class="pcard-photo">
+          <div class="pcard-overlay">
+            <button class="btn btn-fire btn-sm btn-full">Quick Add</button>
+          </div>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-cat">Bottoms</div>
+          <div class="pcard-name">Concrete<br>Board Shorts</div>
+          <div class="pcard-foot">
+            <span class="pcard-price">R 599</span>
+            <button class="btn-icon" aria-label="Add to cart">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/>
+                <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 12 — Signal Jogger Set (NEW) -->
+      <article class="pcard" data-category="matching-sets" data-price="1799" data-new="true" role="listitem" tabindex="0">
+        <a class="pcard-link" href="product.html?id=signal-jogger-set" aria-label="View Signal Jogger Set"></a>
+        <div class="pcard-img">
+          <img src="signal-jogger-set.jpg" alt="Signal Jogger Set" class="pcard-photo">
+          <span class="pcard-badge"><span class="badge badge-new">New Drop</span></span>
+          <div class="pcard-overlay">
+            <button class="btn btn-fire btn-sm btn-full">Quick Add</button>
+          </div>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-cat">Matching Sets</div>
+          <div class="pcard-name">Signal<br>Jogger Set</div>
+          <div class="pcard-foot">
+            <span class="pcard-price">R 1,799</span>
+            <button class="btn-icon" aria-label="Add to cart">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/>
+                <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+    </div><!-- /shop-grid -->
+
+    <!-- Load More -->
+    <div class="load-more" data-fade>
+      <div class="items-progress" aria-hidden="true">
+        <div class="items-progress-bar" id="progressBar"></div>
+      </div>
+      <button class="btn btn-dark btn-lg" id="loadMoreBtn" style="min-width: 220px;">
+        Load More
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 5v14M5 12l7 7 7-7"/>
+        </svg>
+      </button>
+      <p id="loadMoreCount">Showing 12 of 12 items</p>
+    </div>
+  </div>
+
+</main>
+
+<!-- Footer -->
+<footer class="site-footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-top" data-stagger="80">
+      <div class="footer-brand-col">
+        <div class="footer-brand-name">
+          1 <span class="g">OF</span><br>1
+        </div>
+        <div class="footer-desc">
+          South African Streetwear<br>
+          Johannesburg · Cape Town<br>
+          Winter 2026 Collection
+        </div>
+        <div class="footer-socials">
+          <a href="#" aria-label="Instagram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="2" y="2" width="20" height="20" rx="5"/>
+              <circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/>
+            </svg>
+          </a>
+          <a href="#" aria-label="TikTok">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/>
+            </svg>
+          </a>
+          <a href="#" aria-label="X">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M4 4l16 16M4 20 20 4"/>
+            </svg>
+          </a>
+          <a href="#" aria-label="Facebook">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Info</h4>
+        <ul>
+          <li><a href="index.html#story">Our Story</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="size-guide.html">Size Guide</a></li>
+          <li><a href="track-order.html">Track Order</a></li>
+          <li><a href="returns.html">Returns</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="terms-of-use.html">Terms of Use</a></li>
+          <li><a href="shipping-policy.html">Shipping Policy</a></li>
+          <li><a href="refund-policy.html">Refund Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 1 OF 1 Streetwear. All rights reserved.</p>
+      <span>Designed in South Africa · Built with purpose</span>
+    </div>
+  </div>
+</footer>
+
+<style>.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}</style>
+
+<script src="animations.js"></script>
+<script src="cart.js"></script>
+<script src="search.js"></script>
+<script>
+  // ---- CARD LINKS ----
+  document.querySelectorAll('.pcard').forEach(card => {
+    const link = card.querySelector('.pcard-link');
+    if (!link) return;
+    card.addEventListener('click', function(e) {
+      if (e.target.closest('button')) return;
+      window.location.href = link.href;
+    });
+  });
+
+  // ---- FILTER TAGS ----
+  const cards   = Array.from(document.querySelectorAll('#shopGrid .pcard'));
+  const tags    = document.querySelectorAll('.filter-tag');
+  const countEl = document.getElementById('item-count');
+
+  tags.forEach(tag => {
+    tag.addEventListener('click', () => {
+      tags.forEach(t => { t.classList.remove('active'); t.setAttribute('aria-pressed', 'false'); });
+      tag.classList.add('active');
+      tag.setAttribute('aria-pressed', 'true');
+      const filter = tag.dataset.filter;
+      let visible = 0;
+      cards.forEach(card => {
+        const matches = filter === 'all' || card.dataset.category === filter;
+        card.style.display = matches ? '' : 'none';
+        if (matches) visible++;
+      });
+      countEl.textContent = visible + ' item' + (visible !== 1 ? 's' : '');
+    });
+  });
+
+  // ---- LOAD MORE (demo) ----
+  document.getElementById('loadMoreBtn').addEventListener('click', function() {
+    this.textContent = 'All items loaded';
+    this.disabled = true;
+    this.style.opacity = '0.5';
+    document.getElementById('progressBar').style.width = '100%';
+    document.getElementById('loadMoreCount').textContent = 'Showing all 12 items';
+  });
+</script>
+</body>
+</html>

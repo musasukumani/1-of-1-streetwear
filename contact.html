@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us — 1 OF 1 Streetwear</title>
+  <meta name="description" content="Get in touch with 1 OF 1. Questions about orders, sizing, collaborations, or stockist enquiries — we want to hear from you.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* ---- CONTACT-SPECIFIC ---- */
+
+    .contact-section { padding: var(--sp-20) 0 var(--sp-24); }
+
+    /* Decorative serial block in hero */
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: var(--sp-3);
+      margin-top: var(--sp-8);
+      font-family: var(--mono); font-size: 10px;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--faint); border: 1px solid var(--border);
+      border-radius: var(--r-full); padding: var(--sp-2) var(--sp-4);
+    }
+    .hero-tag-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--fire); flex-shrink: 0;
+    }
+
+    /* Decorative visual right side in contact section */
+    .contact-deco {
+      position: relative;
+    }
+    .contact-deco-card {
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: var(--r-xl); padding: var(--sp-8);
+      margin-bottom: var(--sp-5);
+    }
+    .contact-deco-card-title {
+      font-family: var(--mono); font-size: 0.7rem;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--fire); margin-bottom: var(--sp-6);
+      display: flex; align-items: center; gap: var(--sp-2);
+    }
+    .contact-deco-card-title::before {
+      content: ''; width: 6px; height: 6px;
+      border-radius: 50%; background: var(--fire); flex-shrink: 0;
+    }
+
+    /* Hours table */
+    .hours-table { width: 100%; }
+    .hours-table tr { border-bottom: 1px solid var(--border); }
+    .hours-table tr:last-child { border-bottom: none; }
+    .hours-table td {
+      padding: var(--sp-3) 0;
+      font-family: var(--mono); font-size: 0.7rem;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--muted);
+    }
+    .hours-table td:last-child { text-align: right; color: var(--text-2); }
+    .hours-table .today td { color: var(--fire); }
+    .hours-table .today td:last-child { color: var(--fire); }
+
+    /* Social links */
+    .social-row {
+      display: flex; flex-direction: column; gap: var(--sp-3);
+    }
+    .social-link {
+      display: flex; align-items: center; gap: var(--sp-4);
+      padding: var(--sp-4);
+      border: 1px solid var(--border); border-radius: var(--r-lg);
+      transition: all var(--ease-base);
+      color: var(--muted);
+    }
+    .social-link:hover {
+      border-color: var(--border-hi);
+      color: var(--text);
+      transform: translateX(4px);
+    }
+    .social-link-icon {
+      width: 36px; height: 36px; flex-shrink: 0;
+      background: var(--bg-3); border-radius: var(--r-md);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--faint);
+    }
+    .social-link-name {
+      font-family: var(--mono); font-size: 0.7rem;
+      letter-spacing: 0.15em; text-transform: uppercase; flex: 1;
+    }
+    .social-link-handle {
+      font-family: var(--mono); font-size: 10px;
+      color: var(--faint); letter-spacing: 0.08em;
+    }
+
+    /* FAQ section */
+    .faq-section {
+      padding: var(--sp-24) 0;
+      border-top: 1px solid var(--border);
+    }
+    .faq-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: var(--sp-5); margin-top: 0;
+    }
+    .faq-item {
+      background: var(--bg-2); border: 1px solid var(--border);
+      border-radius: var(--r-xl); padding: var(--sp-8);
+      transition: border-color var(--ease-base);
+    }
+    .faq-item:hover { border-color: var(--border-hi); }
+    .faq-q {
+      font-family: var(--display); font-size: 1rem;
+      font-weight: 800; text-transform: uppercase;
+      margin-bottom: var(--sp-3); color: var(--text);
+    }
+    .faq-a { font-size: 0.875rem; color: var(--muted); line-height: 1.65; }
+
+    /* Form submit feedback */
+    .form-success {
+      display: none;
+      padding: var(--sp-5) var(--sp-6);
+      background: rgba(212,71,42,0.1);
+      border: 1px solid rgba(212,71,42,0.3);
+      border-radius: var(--r-lg);
+      font-family: var(--mono); font-size: 0.725rem;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--fire);
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .faq-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .contact-section { padding: var(--sp-12) 0 var(--sp-16); }
+    }
+  </style>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<!-- Custom cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Mobile navigation -->
+<nav class="mobile-nav" id="mobileNav" aria-hidden="true">
+  <div class="mobile-nav-head">
+    <span class="nav-logo">1 <em>OF</em> 1</span>
+    <button class="nav-btn" id="closeMenu" aria-label="Close navigation menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M18 6 6 18M6 6l12 12"/>
+      </svg>
+    </button>
+  </div>
+  <div class="mobile-nav-links">
+    <a href="index.html">Home</a>
+    <a href="shop.html">Shop</a>
+    <a href="contact.html" class="active">Contact Us</a>
+  </div>
+  <div class="mobile-nav-foot">1 OF 1 · Premium SA Streetwear · W'26</div>
+</nav>
+
+<!-- Announcement bar -->
+<div class="announce" role="status">
+  <div class="announce-track">
+    <span>Free delivery on all orders over R4,500</span>
+    <span>New Drop — Winter 2026 Collection</span>
+    <span>Premium. Local. Unapologetic.</span>
+    <span>Only One Made For You</span>
+    <span>Free delivery on all orders over R4,500</span>
+    <span>New Drop — Winter 2026 Collection</span>
+    <span>Premium. Local. Unapologetic.</span>
+    <span>Only One Made For You</span>
+  </div>
+</div>
+
+<!-- Navigation -->
+<header>
+  <nav class="site-nav" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="index.html" class="nav-logo" aria-label="1 OF 1 Home">1 <em>OF</em> 1</a>
+        <ul class="nav-links" role="list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="contact.html" class="active" aria-current="page">Contact Us</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button class="nav-btn" aria-label="Search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+            </svg>
+          </button>
+          <button class="nav-btn" aria-label="Shopping cart" style="position:relative">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/>
+              <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+            </svg>
+            <span class="cart-count" aria-live="polite" aria-atomic="true" style="display:none"></span>
+          </button>
+          <button class="hamburger" id="openMenu" aria-label="Open navigation menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main id="main-content">
+
+  <!-- ========================================
+       PAGE HERO
+  ======================================== -->
+  <div class="page-hero" aria-label="Contact header">
+    <div class="page-hero-bg"></div>
+    <div class="page-hero-grid"></div>
+    <div class="container">
+      <div class="page-hero-content">
+        <p class="page-eye">We want to hear from you</p>
+        <h1>
+          Get In<br>
+          <span class="g">Touch</span>
+        </h1>
+        <div class="hero-tag" aria-label="Average response time: under 24 hours">
+          <span class="hero-tag-dot" aria-hidden="true"></span>
+          Average response under 24 hrs
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================
+       CONTACT FORM + INFO
+  ======================================== -->
+  <section class="contact-section" aria-labelledby="contact-form-heading">
+    <div class="container">
+      <div class="contact-grid">
+
+        <!-- Left: Form -->
+        <div data-fade>
+          <div class="sec-eyebrow" style="margin-bottom: var(--sp-4);">Send A Message</div>
+          <h2 id="contact-form-heading" style="font-family: var(--display); font-size: clamp(2rem, 4vw, 3rem); font-weight: 900; text-transform: uppercase; line-height: 0.9; letter-spacing: -0.02em; margin-bottom: var(--sp-8);">
+            Let's<br><span style="color: var(--fire);">Talk</span>
+          </h2>
+
+          <form class="contact-form" id="contactForm" onsubmit="handleContactSubmit(event)" novalidate>
+            <div class="form-row">
+              <div class="field">
+                <label for="first-name">First Name</label>
+                <input class="input" type="text" id="first-name" name="first_name" placeholder="Lebo" autocomplete="given-name" required>
+              </div>
+              <div class="field">
+                <label for="last-name">Last Name</label>
+                <input class="input" type="text" id="last-name" name="last_name" placeholder="Mokoena" autocomplete="family-name" required>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="email">Email Address</label>
+              <input class="input" type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+            </div>
+
+            <div class="field">
+              <label for="phone">Phone Number (optional)</label>
+              <input class="input" type="tel" id="phone" name="phone" placeholder="+27 82 000 0000" autocomplete="tel">
+            </div>
+
+            <div class="field">
+              <label for="subject">Subject</label>
+              <select class="input" id="subject" name="subject" required>
+                <option value="" disabled selected>Select a topic</option>
+                <option value="order">Order Enquiry</option>
+                <option value="returns">Returns &amp; Exchanges</option>
+                <option value="sizing">Sizing Help</option>
+                <option value="wholesale">Wholesale / Stockist</option>
+                <option value="collab">Collaboration</option>
+                <option value="media">Media &amp; Press</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="order-num">Order Number (if applicable)</label>
+              <input class="input" type="text" id="order-num" name="order_number" placeholder="1OF1-00000">
+            </div>
+
+            <div class="field">
+              <label for="message">Your Message</label>
+              <textarea class="input" id="message" name="message" placeholder="Tell us what's on your mind..." rows="5" required></textarea>
+            </div>
+
+            <div id="formSuccess" class="form-success" role="status">
+              Message sent. We'll be in touch within 24 hours.
+            </div>
+
+            <button type="submit" class="btn btn-fire btn-lg" style="align-self: flex-start;">
+              Send Message
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 2 11 13M22 2 15 22l-4-9-9-4 20-7z"/>
+              </svg>
+            </button>
+
+            <p style="font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; color: var(--faint); text-transform: uppercase; margin-top: var(--sp-3);">
+              We never share your information with third parties.
+            </p>
+          </form>
+        </div>
+
+        <!-- Right: Info + Hours + Social -->
+        <div class="contact-deco" data-fade="right">
+
+          <!-- Contact Details -->
+          <div class="contact-info" data-stagger="80" style="margin-bottom: var(--sp-8);">
+            <div class="ci-item">
+              <div class="ci-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                  <polyline points="22,6 12,13 2,6"/>
+                </svg>
+              </div>
+              <div>
+                <div class="ci-label">Email Us</div>
+                <div class="ci-val">
+                  <a href="mailto:hello@1of1streetwear.co.za">hello@1of1streetwear.co.za</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="ci-item">
+              <div class="ci-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6 6l.95-1.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 16"/>
+                </svg>
+              </div>
+              <div>
+                <div class="ci-label">Call Us</div>
+                <div class="ci-val">
+                  <a href="tel:+27110000000">+27 11 000 0000</a><br>
+                  <span style="font-family: var(--mono); font-size: 10px; color: var(--faint); letter-spacing: 0.08em;">Mon – Fri, 09:00 – 17:00</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="ci-item">
+              <div class="ci-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+              </div>
+              <div>
+                <div class="ci-label">Showroom</div>
+                <div class="ci-val">
+                  44 Melle Street, Braamfontein<br>
+                  Johannesburg, 2017
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Business Hours -->
+          <div class="contact-deco-card">
+            <div class="contact-deco-card-title">Business Hours</div>
+            <table class="hours-table" aria-label="Business hours">
+              <tbody>
+                <tr>
+                  <td>Monday – Friday</td>
+                  <td>09:00 – 17:00</td>
+                </tr>
+                <tr id="todayRow">
+                  <td id="todayCell">Wednesday</td>
+                  <td>09:00 – 17:00</td>
+                </tr>
+                <tr>
+                  <td>Saturday</td>
+                  <td>10:00 – 15:00</td>
+                </tr>
+                <tr>
+                  <td>Sunday</td>
+                  <td>Closed</td>
+                </tr>
+                <tr>
+                  <td>Public Holidays</td>
+                  <td>Closed</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Social Links -->
+          <div class="contact-deco-card">
+            <div class="contact-deco-card-title">Follow The Culture</div>
+            <div class="social-row" data-stagger="65">
+              <a href="#" class="social-link" aria-label="Follow 1 OF 1 on Instagram">
+                <div class="social-link-icon">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <rect x="2" y="2" width="20" height="20" rx="5"/>
+                    <circle cx="12" cy="12" r="4"/>
+                    <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/>
+                  </svg>
+                </div>
+                <span class="social-link-name">Instagram</span>
+                <span class="social-link-handle">@1of1streetwear</span>
+              </a>
+              <a href="#" class="social-link" aria-label="Follow 1 OF 1 on TikTok">
+                <div class="social-link-icon">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/>
+                  </svg>
+                </div>
+                <span class="social-link-name">TikTok</span>
+                <span class="social-link-handle">@1of1streetwear</span>
+              </a>
+              <a href="#" class="social-link" aria-label="Follow 1 OF 1 on X">
+                <div class="social-link-icon">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M4 4l16 16M4 20 20 4"/>
+                  </svg>
+                </div>
+                <span class="social-link-name">X (Twitter)</span>
+                <span class="social-link-handle">@1of1sa</span>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================
+       FAQ
+  ======================================== -->
+  <section class="faq-section" aria-labelledby="faq-heading">
+    <div class="container">
+      <div data-fade>
+        <div class="sec-eyebrow">Quick Answers</div>
+        <h2 class="sec-title" id="faq-heading">Common<br><span class="g">Questions</span></h2>
+      </div>
+      <div class="faq-grid" data-stagger="85">
+        <div class="faq-item">
+          <div class="faq-q">How long does delivery take?</div>
+          <div class="faq-a">Standard delivery takes 3 – 5 business days across South Africa. Cape Town and Johannesburg orders typically arrive in 1 – 2 business days. All orders are tracked and insured.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">What is your return policy?</div>
+          <div class="faq-a">We accept returns within 14 days of delivery. Items must be unworn, unwashed, and in original packaging. Sale items and limited drops are final sale. Contact us to initiate a return.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Do you offer international shipping?</div>
+          <div class="faq-a">Currently we ship within South Africa only. International shipping is being rolled out in Q3 2026 — sign up to our newsletter to be notified when your country is live.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">How does sizing work?</div>
+          <div class="faq-a">Our pieces are cut true to size. We recommend going a size up if you prefer an oversized fit, which is the intended streetwear cut. A full size guide is available on each product page.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Can I become a stockist?</div>
+          <div class="faq-a">We selectively partner with boutiques and retailers that align with our values. Send us a wholesale enquiry via the form above or email us directly at wholesale@1of1streetwear.co.za.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Are your pieces genuinely limited?</div>
+          <div class="faq-a">Yes. Every drop has a fixed production run. Once sold out, pieces are never restocked. This is non-negotiable — it is the foundation of the 1 OF 1 identity. Sign up for early access to never miss a drop.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Footer -->
+<footer class="site-footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-top" data-stagger="80">
+      <div class="footer-brand-col">
+        <div class="footer-brand-name">
+          1 <span class="g">OF</span><br>1
+        </div>
+        <div class="footer-desc">
+          South African Streetwear<br>
+          Johannesburg · Cape Town<br>
+          Winter 2026 Collection
+        </div>
+        <div class="footer-socials">
+          <a href="#" aria-label="Instagram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="2" y="2" width="20" height="20" rx="5"/>
+              <circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/>
+            </svg>
+          </a>
+          <a href="#" aria-label="TikTok">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/>
+            </svg>
+          </a>
+          <a href="#" aria-label="X">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M4 4l16 16M4 20 20 4"/>
+            </svg>
+          </a>
+          <a href="#" aria-label="Facebook">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Info</h4>
+        <ul>
+          <li><a href="index.html#story">Our Story</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="size-guide.html">Size Guide</a></li>
+          <li><a href="track-order.html">Track Order</a></li>
+          <li><a href="returns.html">Returns</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="terms-of-use.html">Terms of Use</a></li>
+          <li><a href="shipping-policy.html">Shipping Policy</a></li>
+          <li><a href="refund-policy.html">Refund Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 1 OF 1 Streetwear. All rights reserved.</p>
+      <span>Designed in South Africa · Built with purpose</span>
+    </div>
+  </div>
+</footer>
+
+<style>.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}</style>
+
+<script src="animations.js"></script>
+<script src="cart.js"></script>
+<script src="search.js"></script>
+<script>
+  // Highlight today's row dynamically
+  (function() {
+    const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    const today = days[new Date().getDay()];
+    document.querySelectorAll('.hours-table td:first-child').forEach(td => {
+      if (td.textContent.trim() === today) {
+        td.textContent = today + ' (Today)';
+        td.closest('tr').classList.add('today');
+      }
+    });
+  })();
+
+  function handleContactSubmit(e) {
+    e.preventDefault();
+    const form    = document.getElementById('contactForm');
+    const success = document.getElementById('formSuccess');
+    const btn     = form.querySelector('button[type="submit"]');
+    const btnText = btn.querySelector('span') || btn;
+
+    const origText = btnText.textContent;
+    btnText.textContent = 'Sending...';
+    btn.disabled = true;
+
+    setTimeout(() => {
+      success.style.display = 'block';
+      success.setAttribute('aria-live', 'polite');
+      form.reset();
+      btnText.textContent = 'Message Sent';
+      btn.style.background = '#2C2C2A';
+      btn.style.boxShadow = 'none';
+      // Re-enable after 5s so user can send again
+      setTimeout(() => {
+        btnText.textContent = origText;
+        btn.disabled = false;
+        btn.style.background = '';
+        btn.style.boxShadow = '';
+        success.style.display = 'none';
+      }, 5000);
+    }, 900);
+  }
+</script>
+</body>
+</html>

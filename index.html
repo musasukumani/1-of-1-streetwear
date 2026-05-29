@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1 OF 1 — South African Streetwear</title>
+  <meta name="description" content="Premium South African streetwear. One piece, one purpose. Shop the latest drops from 1 OF 1.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* ---- HOME-SPECIFIC ---- */
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: var(--sp-24) 0 var(--sp-20);
+      position: relative; overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse 80% 60% at 65% 25%, rgba(212,71,42,0.09) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 70% at 15% 85%, rgba(201,169,110,0.06) 0%, transparent 55%),
+        var(--void);
+    }
+    .hero-grid {
+      position: absolute; inset: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
+      background-size: 72px 72px;
+    }
+    .hero-serial {
+      position: absolute; top: var(--sp-8); right: var(--sp-6);
+      font-family: var(--mono); font-size: 0.7rem;
+      letter-spacing: 0.2em; color: var(--faint); text-transform: uppercase;
+    }
+    .hero-watermark {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: var(--display); font-size: clamp(12rem, 25vw, 28rem);
+      font-weight: 900; text-transform: uppercase;
+      color: rgba(255,255,255,0.018); letter-spacing: -0.05em;
+      pointer-events: none; user-select: none; line-height: 1;
+      white-space: nowrap;
+    }
+    .hero-content { position: relative; z-index: 1; }
+    .hero-eyebrow {
+      font-family: var(--mono); font-size: 0.725rem;
+      letter-spacing: 0.25em; text-transform: uppercase; color: var(--fire);
+      margin-bottom: var(--sp-6);
+      display: flex; align-items: center; gap: var(--sp-3);
+      opacity: 0; transform: translateX(-20px);
+      animation: slideFromLeft 0.8s ease 0.1s forwards;
+    }
+    .hero-eyebrow::before { content: ''; width: 28px; height: 1px; background: var(--fire); }
+    .hero-hed {
+      font-family: var(--display);
+      font-size: clamp(7rem, 17vw, 17rem);
+      font-weight: 900; line-height: 0.82;
+      letter-spacing: -0.03em; text-transform: uppercase;
+      margin-bottom: var(--sp-10);
+      opacity: 0; transform: translateY(24px);
+      animation: fadeUp 0.9s ease 0.2s forwards;
+    }
+    .hero-hed .g {
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(255,255,255,0.22);
+    }
+    .hero-hed em {
+      font-style: normal;
+      font-size: 0.38em; letter-spacing: 0.15em;
+      color: var(--faint); display: block;
+      margin: var(--sp-2) 0;
+    }
+    .hero-foot {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: var(--sp-8);
+      opacity: 0; transform: translateY(16px);
+      animation: fadeUp 0.85s ease 0.36s forwards;
+    }
+    .hero-desc {
+      max-width: 420px; font-size: 1.0625rem;
+      color: var(--muted); line-height: 1.72;
+    }
+    .hero-actions { display: flex; gap: var(--sp-4); flex-wrap: wrap; }
+    .hero-meta {
+      text-align: right; flex-shrink: 0;
+      font-family: var(--mono); font-size: 10px;
+      color: var(--faint); letter-spacing: 0.1em; line-height: 1.9;
+      text-transform: uppercase;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slideFromLeft {
+      from { opacity: 0; transform: translateX(-20px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+
+    /* Drop section */
+    .drop-header {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      margin-bottom: var(--sp-12); gap: var(--sp-6);
+    }
+    .drop-header .sec-title { margin-bottom: 0; }
+
+    /* Brand Story */
+    .story {
+      background: var(--bg-2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: var(--sp-24) 0;
+      overflow: hidden;
+    }
+    .story-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: var(--sp-20); align-items: center;
+    }
+    .story-visual {
+      position: relative;
+      aspect-ratio: 4/5;
+      background:
+        radial-gradient(ellipse 70% 70% at 40% 35%, rgba(201,169,110,0.12) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 50% at 70% 75%, rgba(212,71,42,0.08) 0%, transparent 55%),
+        var(--graphite);
+      border-radius: var(--r-xl);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .story-visual-watermark {
+      font-family: var(--display); font-size: 10rem; font-weight: 900;
+      text-transform: uppercase; color: rgba(255,255,255,0.04);
+      letter-spacing: -0.05em; line-height: 1;
+      user-select: none; pointer-events: none;
+    }
+    .story-mark {
+      position: absolute; bottom: var(--sp-6); right: var(--sp-6);
+      font-family: var(--mono); font-size: 10px;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--faint);
+    }
+    .story-content .sec-eyebrow { margin-bottom: var(--sp-4); }
+    .story-headline {
+      font-family: var(--display);
+      font-size: clamp(2.5rem, 5vw, 3.75rem);
+      font-weight: 900; text-transform: uppercase; line-height: 0.9;
+      letter-spacing: -0.02em; margin-bottom: var(--sp-8);
+    }
+    .story-headline .g { color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,0.2); }
+    .story-body {
+      color: var(--muted); line-height: 1.75; font-size: 0.9375rem;
+      margin-bottom: var(--sp-8); max-width: 480px;
+    }
+    .story-stats {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: var(--sp-6); padding-top: var(--sp-8);
+      border-top: 1px solid var(--border);
+    }
+    .stat-num {
+      font-family: var(--display); font-size: 2.25rem; font-weight: 900;
+      color: var(--fire); line-height: 1; margin-bottom: var(--sp-1);
+    }
+    .stat-label {
+      font-family: var(--mono); font-size: 10px;
+      letter-spacing: 0.15em; text-transform: uppercase; color: var(--faint);
+    }
+
+    @media (max-width: 768px) {
+      .story-grid { grid-template-columns: 1fr; }
+      .story-visual { display: none; }
+      .hero-foot { flex-direction: column; }
+      .hero-meta { text-align: left; }
+      .drop-header { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<!-- Custom cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Mobile navigation -->
+<nav class="mobile-nav" id="mobileNav" aria-hidden="true">
+  <div class="mobile-nav-head">
+    <span class="nav-logo">1 <em>OF</em> 1</span>
+    <button class="nav-btn" id="closeMenu" aria-label="Close navigation menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M18 6 6 18M6 6l12 12"/>
+      </svg>
+    </button>
+  </div>
+  <div class="mobile-nav-links">
+    <a href="index.html" class="active">Home</a>
+    <a href="shop.html">Shop</a>
+    <a href="contact.html">Contact Us</a>
+  </div>
+  <div class="mobile-nav-foot">1 OF 1 · Premium SA Streetwear · W'26</div>
+</nav>
+
+<!-- Announcement bar -->
+<div class="announce" role="status">
+  <div class="announce-track" aria-label="Promotions">
+    <span>Free delivery on all orders over R4,500</span>
+    <span>New Drop — Winter 2026 Collection</span>
+    <span>Premium. Local. Unapologetic.</span>
+    <span>Only One Made For You</span>
+    <span>Free delivery on all orders over R4,500</span>
+    <span>New Drop — Winter 2026 Collection</span>
+    <span>Premium. Local. Unapologetic.</span>
+    <span>Only One Made For You</span>
+  </div>
+</div>
+
+<!-- Navigation -->
+<header>
+  <nav class="site-nav" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="index.html" class="nav-logo" aria-label="1 OF 1 Home">1 <em>OF</em> 1</a>
+        <ul class="nav-links" role="list">
+          <li><a href="index.html" class="active" aria-current="page">Home</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button class="nav-btn" aria-label="Search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+            </svg>
+          </button>
+          <button class="nav-btn" aria-label="Shopping cart" style="position:relative">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/>
+              <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+            </svg>
+            <span class="cart-count" aria-live="polite" aria-atomic="true" style="display:none"></span>
+          </button>
+          <button class="hamburger" id="openMenu" aria-label="Open navigation menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main id="main-content">
+
+  <!-- ========================================
+       HERO
+  ======================================== -->
+  <section class="hero" aria-label="Hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-watermark" aria-hidden="true">1OF1</div>
+    <div class="container">
+      <div class="hero-serial" aria-hidden="true">SA-W26 / SERIES-001</div>
+      <div class="hero-content">
+        <p class="hero-eyebrow">South African Streetwear — W'26 Collection</p>
+        <h1 class="hero-hed">
+          1<em>of</em><span class="g">1</span>
+        </h1>
+        <div class="hero-foot">
+          <div>
+            <p class="hero-desc">
+              One piece. One purpose. Born from the streets of Soweto, built for the culture. Each item in the collection exists once — just like you.
+            </p>
+            <div class="hero-actions" style="margin-top: var(--sp-8);">
+              <a href="shop.html" class="btn btn-fire btn-lg">Shop Collection</a>
+              <a href="#story" class="btn btn-outline btn-lg">Our Story</a>
+            </div>
+          </div>
+          <div class="hero-meta" aria-hidden="true">
+            Winter 2026 Drop<br>
+            Johannesburg · Cape Town<br>
+            Nationwide Delivery
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================
+       NEW DROP
+  ======================================== -->
+  <section class="section" id="drop" aria-labelledby="drop-heading">
+    <div class="container">
+      <div class="drop-header" data-fade>
+        <div>
+          <div class="sec-eyebrow">Latest Drop</div>
+          <h2 class="sec-title" id="drop-heading">New<br><span class="g">Arrivals</span></h2>
+        </div>
+        <a href="shop.html" class="btn btn-fire" style="flex-shrink:0;">View All
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+      </div>
+
+      <div class="products-grid" data-stagger="90">
+
+        <!-- Card 1: New -->
+        <article class="pcard" tabindex="0" role="article">
+          <a class="pcard-link" href="product.html?id=originals-tee" aria-label="View The Originals Graphic Tee"></a>
+          <div class="pcard-img">
+            <img src="originals-tee.jpg" alt="The Originals Graphic Tee" class="pcard-photo" style="object-position: center 20%;">
+            <span class="pcard-badge"><span class="badge badge-new">New Drop</span></span>
+            <div class="pcard-overlay">
+              <button class="btn btn-fire btn-sm btn-full">Quick Add</button>
+            </div>
+          </div>
+          <div class="pcard-body">
+            <div class="pcard-cat">T-Shirts</div>
+            <div class="pcard-name">The Originals<br>Graphic Tee</div>
+            <div class="pcard-foot">
+              <span class="pcard-price">R 849</span>
+              <button class="btn-icon" aria-label="Add to cart">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/>
+                  <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2: Premium -->
+        <article class="pcard" tabindex="0" role="article">
+          <a class="pcard-link" href="product.html?id=patron-hoodie" aria-label="View Patron Heavyweight Hoodie"></a>
+          <div class="pcard-img">
+            <img src="patron-hoodie.jpg" alt="Patron Heavyweight Hoodie" class="pcard-photo">
+            <span class="pcard-badge"><span class="badge badge-gold">Premium</span></span>
+            <div class="pcard-overlay">
+              <button class="btn btn-fire btn-sm btn-full">Quick Add</button>
+            </div>
+          </div>
+          <div class="pcard-body">
+            <div class="pcard-cat">Hoodies</div>
+            <div class="pcard-name">Patron<br>Heavyweight Hoodie</div>
+            <div class="pcard-foot">
+              <span class="pcard-price">R 1,399</span>
+              <button class="btn-icon" aria-label="Add to cart">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/>
+                  <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3: Regular -->
+        <article class="pcard" tabindex="0" role="article">
+          <a class="pcard-link" href="product.html?id=street-art-tracksuit" aria-label="View Street Art Tracksuit"></a>
+          <div class="pcard-img">
+            <img src="street-art-tracksuit.jpg" alt="Street Art Tracksuit" class="pcard-photo">
+            <span class="pcard-badge"><span class="badge badge-new">New Drop</span></span>
+            <div class="pcard-overlay">
+              <button class="btn btn-fire btn-sm btn-full">Quick Add</button>
+            </div>
+          </div>
+          <div class="pcard-body">
+            <div class="pcard-cat">Matching Sets</div>
+            <div class="pcard-name">Street Art<br>Tracksuit</div>
+            <div class="pcard-foot">
+              <span class="pcard-price">R 1,999</span>
+              <button class="btn-icon" aria-label="Add to cart">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/>
+                  <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 4: Limited -->
+        <article class="pcard" tabindex="0" role="article">
+          <a class="pcard-link" href="product.html?id=signature-bomber" aria-label="View 1/1 Signature Bomber"></a>
+          <div class="pcard-img">
+            <img src="signature-bomber.jpg" alt="1/1 Signature Bomber" class="pcard-photo">
+            <span class="pcard-badge"><span class="badge badge-limited">Limited</span></span>
+            <div class="pcard-overlay">
+              <button class="btn btn-gold btn-sm btn-full">Add to Cart</button>
+            </div>
+          </div>
+          <div class="pcard-body">
+            <div class="pcard-cat">Jackets</div>
+            <div class="pcard-name">1/1 Signature<br>Bomber</div>
+            <div class="pcard-foot">
+              <span class="pcard-price">R 2,499</span>
+              <button class="btn-icon" aria-label="Add to cart">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/>
+                  <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================
+       BRAND STORY
+  ======================================== -->
+  <section class="story" id="story" aria-labelledby="story-heading">
+    <div class="container">
+      <div class="story-grid">
+        <div class="story-visual" data-fade="left" aria-hidden="true">
+          <img src="story-visual.jpg" alt="1 OF 1" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+          <div class="story-mark">SA / JHB-CPT / EST. 2024</div>
+        </div>
+        <div class="story-content" data-fade="right">
+          <div class="sec-eyebrow">Brand Story</div>
+          <h2 class="story-headline" id="story-heading">
+            Self-Expression<br>Is A Kind<br><span class="g">Of Art</span>
+          </h2>
+          <p class="story-body">
+            1 OF 1 was born from a simple belief: every person is unique, and their wardrobe should reflect that. We design pieces that speak for you before you say a word. No mass production. No compromise. Just carefully crafted streetwear that carries the energy of Joburg's streets.
+          </p>
+          <p class="story-body">
+            Each collection is built around limited runs, premium fabrics, and graphic storytelling rooted in where we come from.
+          </p>
+          <a href="shop.html" class="btn btn-fire">Explore The Collection
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </a>
+          <div class="story-stats" data-stagger="100">
+            <div>
+              <div class="stat-num">100%</div>
+              <div class="stat-label">Local<br>Made</div>
+            </div>
+            <div>
+              <div class="stat-num">W'26</div>
+              <div class="stat-label">Current<br>Season</div>
+            </div>
+            <div>
+              <div class="stat-num">ZA</div>
+              <div class="stat-label">Born &amp;<br>Based</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================
+       FEATURES STRIP
+  ======================================== -->
+  <div class="features-strip" aria-label="Our commitments">
+    <div class="container">
+      <div class="features-grid" data-stagger="110">
+        <div class="feat">
+          <div class="feat-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
+              <circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+            </svg>
+          </div>
+          <div>
+            <div class="feat-title">Nationwide Delivery</div>
+            <div class="feat-text">We deliver across South Africa. Free shipping on all orders over R4,500. Tracked and insured.</div>
+          </div>
+        </div>
+        <div class="feat">
+          <div class="feat-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/>
+            </svg>
+          </div>
+          <div>
+            <div class="feat-title">Secured Payments</div>
+            <div class="feat-text">Multiple payment methods accepted. All transactions are fully encrypted and secured.</div>
+          </div>
+        </div>
+        <div class="feat">
+          <div class="feat-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="feat-title">Premium Quality</div>
+            <div class="feat-text">Locally designed and produced. High-quality fabrics cut for durability, comfort, and lasting style.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================
+       NEWSLETTER
+  ======================================== -->
+  <section class="newsletter" aria-labelledby="nl-heading">
+    <div class="newsletter-bg" aria-hidden="true"></div>
+    <div class="container">
+      <div class="newsletter-inner" data-fade>
+        <div class="sec-eyebrow" style="justify-content:center; margin-bottom: var(--sp-4);">Stay in the loop</div>
+        <h2 id="nl-heading">Get Early<br>Access</h2>
+        <p>Be the first to know about new drops, exclusive releases, and limited collections. No spam. Just the culture.</p>
+        <form class="nl-form" onsubmit="handleNewsletterSubmit(event)" novalidate>
+          <label for="nl-email" class="sr-only">Email address</label>
+          <input
+            class="nl-input"
+            type="email"
+            id="nl-email"
+            name="email"
+            placeholder="your@email.com"
+            autocomplete="email"
+            required
+          >
+          <button type="submit" class="btn btn-fire">Subscribe</button>
+        </form>
+        <p id="nl-msg" style="margin-top: var(--sp-4); font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; color: var(--fire); display: none;" role="status"></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ========================================
+     FOOTER
+======================================== -->
+<footer class="site-footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-top" data-stagger="80">
+      <div class="footer-brand-col">
+        <div class="footer-brand-name">
+          1 <span class="g">OF</span><br>1
+        </div>
+        <div class="footer-desc">
+          South African Streetwear<br>
+          Johannesburg · Cape Town<br>
+          Winter 2026 Collection
+        </div>
+        <div class="footer-socials">
+          <!-- Instagram -->
+          <a href="#" aria-label="1 OF 1 on Instagram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="2" y="2" width="20" height="20" rx="5"/>
+              <circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/>
+            </svg>
+          </a>
+          <!-- TikTok -->
+          <a href="#" aria-label="1 OF 1 on TikTok">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/>
+            </svg>
+          </a>
+          <!-- Twitter/X -->
+          <a href="#" aria-label="1 OF 1 on X">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M4 4l16 16M4 20 20 4"/>
+            </svg>
+          </a>
+          <!-- Facebook -->
+          <a href="#" aria-label="1 OF 1 on Facebook">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Info</h4>
+        <ul>
+          <li><a href="#story">Our Story</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="size-guide.html">Size Guide</a></li>
+          <li><a href="track-order.html">Track Order</a></li>
+          <li><a href="returns.html">Returns</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="terms-of-use.html">Terms of Use</a></li>
+          <li><a href="shipping-policy.html">Shipping Policy</a></li>
+          <li><a href="refund-policy.html">Refund Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 1 OF 1 Streetwear. All rights reserved.</p>
+      <span>Designed in South Africa · Built with purpose</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Screen reader only style -->
+<style>.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}</style>
+
+<script src="animations.js"></script>
+<script src="cart.js"></script>
+<script src="search.js"></script>
+<script>
+  // ---- CARD LINKS ----
+  document.querySelectorAll('.pcard').forEach(card => {
+    const link = card.querySelector('.pcard-link');
+    if (!link) return;
+    card.addEventListener('click', function(e) {
+      if (e.target.closest('button')) return;
+      window.location.href = link.href;
+    });
+  });
+
+  function handleNewsletterSubmit(e) {
+    e.preventDefault();
+    const email = document.getElementById('nl-email').value;
+    const msg   = document.getElementById('nl-msg');
+    if (email) {
+      msg.textContent = "You're in. Welcome to the 1 OF 1 family.";
+      msg.style.display = 'block';
+      document.getElementById('nl-email').value = '';
+    }
+  }
+</script>
+</body>
+</html>
