@@ -1,0 +1,12 @@
+{
+  "feature": "AI-Powered Personalized Product Discovery",
+  "scenarioId": 9494058,
+  "scenarioName": "1 OF 1 Drop Assistant + Product Discovery Automation",
+  "dataStoreId": 170630,
+  "storageMode": "Existing restock data store reused because Make reported not enough Data Store space.",
+  "events": [
+    "style_page_viewed",
+    "style_product_viewed",
+    "style_recommendation_clicked"
+  ]
+}

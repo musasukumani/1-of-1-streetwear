@@ -1,0 +1,9 @@
+{
+  "scenarioName": "1 OF 1 Drop Assistant Automation",
+  "webhookId": 4245315,
+  "webhookLabel": "1 OF 1 Drop Assistant webhook",
+  "dataStoreId": 170630,
+  "brandName": "1 OF 1",
+  "shopUrl": "shop.html",
+  "output": "make/generated/1-of-1-drop-assistant-blueprint.json"
+}
